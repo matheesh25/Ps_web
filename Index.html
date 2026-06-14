@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Skills Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #040f1f;
+      --navy2: #071428;
+      --blue: #1154cc;
+      --sky: #4da6ff;
+      --sky2: #8dcfff;
+      --ice: #d6edff;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.55);
+      --card-bg: rgba(255,255,255,0.055);
+      --card-border: rgba(255,255,255,0.09);
+      --li-badge: #112a58;
+      --vl-badge: #0f3d2c;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      padding: 0 56px;
+      height: 66px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(4,15,31,0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 3px;
+      color: var(--sky2);
+    }
+
+    nav ul { list-style: none; display: flex; gap: 6px; }
+
+    nav a {
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 50px;
+      transition: all .25s;
+      letter-spacing: .3px;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--white);
+      background: rgba(255,255,255,0.09);
+    }
+
+    /* ── SECTION SYSTEM ──────────────────────────── */
+    .section {
+      min-height: 100vh;
+      padding: 100px 60px 70px;
+      display: none;
+    }
+    .section.active { display: flex; flex-direction: column; }
+
+    /* ── HOME ────────────────────────────────────── */
+    #home {
+      position: relative;
+      overflow: hidden;
+      justify-content: center;
+      padding: 0;
+    }
+
+    #heroCanvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+    }
+
+    .home-inner {
+      position: relative; z-index: 2;
+      width: 100%; height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 80px;
+    }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(77,166,255,0.12);
+      border: 1px solid rgba(77,166,255,0.3);
+      color: var(--sky2);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 26px;
+      text-transform: uppercase;
+    }
+
+    .hero-pill span {
+      width: 6px; height: 6px;
+      background: var(--sky);
+      border-radius: 50%;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(64px, 9vw, 130px);
+      font-weight: 800;
+      line-height: .9;
+      letter-spacing: -3px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .hero-title .accent { color: var(--sky); }
+
+    .hero-tagline {
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--sky2);
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.85;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: .25s;
+      letter-spacing: .4px;
+    }
+    .btn-primary:hover { background: #1a66e8; transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: 13px 32px;
+      background: transparent;
+      color: var(--sky2);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid rgba(141,207,255,0.35);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: .25s;
+      letter-spacing: .4px;
+    }
+    .btn-outline:hover { background: rgba(141,207,255,0.08); transform: translateY(-2px); }
+
+    .hero-float {
+      position: absolute; z-index: 2;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 14px 22px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ice);
+    }
+    .float-a { top: 160px; right: 100px; }
+    .float-b { bottom: 130px; right: 160px; font-size: 12px; color: var(--sky2); }
+
+    /* ── ABOUT / MODULE ───────────────────────────── */
+    .split-section {
+      justify-content: center;
+    }
+
+    .split-wrap {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .split-wrap.rev { flex-direction: row-reverse; }
+
+    .portrait-frame {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .portrait-frame img {
+      width: 300px; height: 300px;
+      border-radius: 28px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid rgba(77,166,255,0.25);
+    }
+
+    .portrait-corner {
+      position: absolute;
+      width: 90px; height: 90px;
+      border-radius: 14px;
+      background: linear-gradient(135deg,#1154cc,#4da6ff);
+      bottom: -18px; right: -18px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .split-text { flex: 1; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .split-text h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+
+    .split-text p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 16px;
+    }
+
+    /* ── SECTION HEADER ──────────────────────────── */
+    .sec-head {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      margin: 10px 0 14px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ── LECTURE CARDS ────────────────────────────── */
+    #lessons { padding-top: 100px; }
+
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .lc {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      cursor: pointer;
+    }
+
+    .lc:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.45);
+    }
+
+    .lc-thumb {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .lc-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+    .lc:hover .lc-thumb img { transform: scale(1.07); }
+
+    .lc-num {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      background: rgba(4,15,31,0.78);
+      color: var(--sky2);
+      padding: 4px 10px;
+      border-radius: 50px;
+      border: 1px solid rgba(141,207,255,0.25);
+    }
+
+    .lc-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .5px;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .badge-li {
+      background: rgba(17,84,204,0.85);
+      color: #a9d4ff;
+      border: 1px solid rgba(77,166,255,0.35);
+    }
+
+    .badge-vl {
+      background: rgba(10,80,50,0.85);
+      color: #7cdbb0;
+      border: 1px solid rgba(50,180,110,0.35);
+    }
+
+    .lc-body { padding: 18px 18px 20px; }
+
+    .lc-body h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .lc-body p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .lc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--sky);
+      text-decoration: none;
+      letter-spacing: .3px;
+      transition: gap .2s;
+    }
+
+    .lc-link::after { content: '→'; }
+    .lc:hover .lc-link { gap: 10px; }
+
+    /* divider between lecturer groups */
+    .group-label {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 10px 0 4px;
+    }
+
+    .group-label span {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .group-label.li span { color: var(--sky); }
+    .group-label.vl span { color: #7cdbb0; }
+
+    .group-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+    }
+    .group-label.li::after { background: rgba(77,166,255,0.2); }
+    .group-label.vl::after { background: rgba(50,180,110,0.2); }
+
+    /* ── SKILLS ──────────────────────────────────── */
+    #skills { justify-content: center; }
+
+    .skills-panel {
+      max-width: 860px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .skill-row:last-child { border-bottom: none; }
+
+    .skill-name {
+      width: 200px;
+      font-size: 15px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .skill-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #1154cc, #4da6ff);
+      border-radius: 50px;
+      transition: width 1.8s cubic-bezier(.16,1,.3,1);
+    }
+
+    .skill-pct {
+      width: 42px;
+      text-align: right;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sky2);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media(max-width:1200px){
+      .lecture-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media(max-width:900px){
+      nav { padding: 0 24px; }
+      nav ul { gap: 2px; }
+      .section { padding: 100px 24px 60px; }
+      .home-inner { padding: 0 32px; }
+      .split-wrap { flex-direction: column; gap: 40px; }
+      .split-wrap.rev { flex-direction: column; }
+      .lecture-grid { grid-template-columns: repeat(2,1fr); }
+      .hero-float { display: none; }
+      .hero-title { font-size: 62px; }
+    }
+    @media(max-width:600px){
+      .lecture-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 48px; letter-spacing: -1px; }
+      .split-text h2 { font-size: 34px; }
+      .portrait-frame img { width: 240px; height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">PORTFOLIO</div>
+    <ul>
+      <li><a onclick="showSection('home')" id="nav-home" class="active">Home</a></li>
+      <li><a onclick="showSection('about')" id="nav-about">About Me</a></li>
+      <li><a onclick="showSection('module')" id="nav-module">Module</a></li>
+      <li><a onclick="showSection('lessons')" id="nav-lessons">Lectures</a></li>
+      <li><a href="Go_Green_Plantation_Campaign.html">Project</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <canvas id="heroCanvas"></canvas>
+    <div class="home-inner">
+      <div>
+        <div class="hero-pill"><span></span>Personal Skills Module · 2026</div>
+        <h1 class="hero-title">PORTFOLIO<br></span></h1>
+        <p class="hero-tagline">Matheesh Adithya</p>
+        <p class="hero-desc">
+          A curated record of my learning journey lectures, reflections,
+          and the professional skills I developed throughout this module.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showSection('about')">About Me</button>
+          <button class="btn-outline" onclick="showSection('lessons')">View Lectures</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-float float-a">2026</div>
+    <div class="hero-float float-b">Creative Student</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section split-section">
+    <div class="split-wrap">
+      <div class="portrait-frame">
+        <img src="my.jpg" alt="Matheesh Adithya">
+        <div class="portrait-corner">About<br>Me</div>
+      </div>
+      <div class="split-text">
+        <p class="eyebrow">Who I am</p>
+        <h2>About Me</h2>
+        <p>My name is <strong>Matheesh Adithya</strong>. I am an undergraduate student who enjoys learning, improving myself, and building creative academic work through practical experience.</p>
+        <p>I am passionate about web development, programming, communication, and personal growth. I like creating projects that combine creativity, structure, and functionality.</p>
+        <p>This portfolio shows my learning journey in the Personal Skills module, including lecture notes, reflections, and the skills I developed through the semester.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE -->
+  <section id="module" class="section split-section">
+    <div class="split-wrap rev">
+      <div class="portrait-frame">
+        <img src="ps.jpeg" alt="Module">
+        <div class="portrait-corner">Module<br>Info</div>
+      </div>
+      <div class="split-text">
+        <p class="eyebrow">What I study</p>
+        <h2>About the Module</h2>
+        <p>This module helps me understand important personal and professional skills that support academic success, communication, teamwork, leadership, and self-development.</p>
+        <p>Through this module, I learn how to improve my confidence, emotional intelligence, presentation skills, networking, professional behaviour, and other important life skills.</p>
+        <p>It also helps me reflect on my strengths, improve my mindset, and prepare for future academic and career opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURES -->
+  <section id="lessons" class="section">
+    <div class="sec-head">
+      <p class="eyebrow">My Learning Journey</p>
+      <h2>Lectures</h2>
+      <p>A collection of lecture pages designed to show my understanding, notes, and creativity.</p>
+    </div>
+
+    <div class="lecture-grid">
+
+      <!-- Lecturer in Charge -->
+      <div class="group-label li">
+        <span>Lecturer in Charge</span>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p1.webp" alt="Lecture 01">
+          <span class="lc-num">01</span>
+          <span class="lc-badge badge-li">Lecturer in Charge</span>
+        </div>
+        <div class="lc-body">
+          <h4>Intro to Professional Skills</h4>
+          <p>Foundation of the module — what professional skills are and why they matter.</p>
+          <a href="lesson_2.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p2.png" alt="Lecture 02">
+          <span class="lc-num">02</span>
+          <span class="lc-badge badge-li">Lecturer in Charge</span>
+        </div>
+        <div class="lc-body">
+          <h4>Portfolio Writing</h4>
+          <p>How to structure and present a personal skills portfolio effectively.</p>
+          <a href="lesson_3.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p3.webp" alt="Lecture 03">
+          <span class="lc-num">03</span>
+          <span class="lc-badge badge-li">Lecturer in Charge</span>
+        </div>
+        <div class="lc-body">
+          <h4>CV Writing</h4>
+          <p>Crafting a professional CV that stands out to employers and recruiters.</p>
+          <a href="lesson_4.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p4.jpg" alt="Lecture 04">
+          <span class="lc-num">04</span>
+          <span class="lc-badge badge-li">Lecturer in Charge</span>
+        </div>
+        <div class="lc-body">
+          <h4>Interview Skills</h4>
+          <p>Preparing for job interviews — body language, answers, and confidence.</p>
+          <a href="lesson_5.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+    
+
+      <!-- Visiting Lecturers -->
+      <div class="group-label vl">
+        <span>Visiting Lecturers</span>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p5.jpeg" alt="Lecture 06">
+          <span class="lc-num">06</span>
+          <span class="lc-badge badge-vl">Visiting Lecturer</span>
+        </div>
+        <div class="lc-body">
+          <h4>Emotional Intelligence</h4>
+          <p>Understanding and managing emotions for better relationships and leadership.</p>
+          <a href="lesson_1.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p6.jpeg" alt="Lecture 07">
+          <span class="lc-num">07</span>
+          <span class="lc-badge badge-vl">Visiting Lecturer</span>
+        </div>
+        <div class="lc-body">
+          <h4>Code of Ethics</h4>
+          <p>Professional and ethical responsibilities in academic and workplace settings.</p>
+          <a href="lesson_6.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p7.jpg" alt="Lecture 08">
+          <span class="lc-num">08</span>
+          <span class="lc-badge badge-vl">Visiting Lecturer</span>
+        </div>
+        <div class="lc-body">
+          <h4>IT &amp; Negotiation Skills</h4>
+          <p>Leveraging technology and mastering negotiation in professional environments.</p>
+          <a href="lesson_7.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p8.jpg" alt="Lecture 09">
+          <span class="lc-num">09</span>
+          <span class="lc-badge badge-vl">Visiting Lecturer</span>
+        </div>
+        <div class="lc-body">
+          <h4>Dining Etiquette</h4>
+          <p>Professional table manners and social dining conduct for formal occasions.</p>
+          <a href="lesson_8.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+      <div class="lc">
+        <div class="lc-thumb">
+          <img src="p9.jpeg" alt="Lecture 10">
+          <span class="lc-num">10</span>
+          <span class="lc-badge badge-vl">Visiting Lecturer</span>
+        </div>
+        <div class="lc-body">
+          <h4>Grooming Etiquette</h4>
+          <p>Personal presentation and professional grooming standards in the workplace.</p>
+          <a href="lesson_9.html" class="lc-link">View Lesson</a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="sec-head">
+      <p class="eyebrow">What I Developed</p>
+      <h2>Skills Gained</h2>
+      <p>Core competencies I strengthened throughout this module.</p>
+    </div>
+
+    <div class="skills-panel">
+      <div class="skill-row">
+        <span class="skill-name">Communication</span>
+        <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+        <span class="skill-pct">90%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Teamwork</span>
+        <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+        <span class="skill-pct">85%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Leadership</span>
+        <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
+        <span class="skill-pct">75%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Self Confidence</span>
+        <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+        <span class="skill-pct">80%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Emotional Intelligence</span>
+        <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
+        <span class="skill-pct">88%</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Professionalism</span>
+        <div class="skill-track"><div class="skill-fill" data-w="82"></div></div>
+        <span class="skill-pct">82%</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* ── NAV ── */
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      document.getElementById('nav-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'skills') animateBars();
+    }
+
+    /* ── SKILL BARS ── */
+    function animateBars() {
+      document.querySelectorAll('.skill-fill').forEach((el, i) => {
+        setTimeout(() => {
+          el.style.width = el.dataset.w + '%';
+        }, i * 140);
+      });
+    }
+
+    /* ── HERO CANVAS ── */
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const pts = Array.from({ length: 55 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 18 + 4,
+      vx: (Math.random() - .5) * .55,
+      vy: (Math.random() - .5) * .55,
+    }));
+
+    function drawHero() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      /* deep bg */
+      ctx.fillStyle = '#040f1f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      /* right-side radial glow */
+      const glow = ctx.createRadialGradient(canvas.width * .78, canvas.height * .45, 0, canvas.width * .78, canvas.height * .45, canvas.width * .52);
+      glow.addColorStop(0, 'rgba(17,84,204,0.28)');
+      glow.addColorStop(1, 'rgba(17,84,204,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -40) p.x = canvas.width + 40;
+        if (p.x > canvas.width + 40) p.x = -40;
+        if (p.y < -40) p.y = canvas.height + 40;
+        if (p.y > canvas.height + 40) p.y = -40;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(77,166,255,0.07)';
+        ctx.fill();
+      });
+
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x;
+          const dy = pts[i].y - pts[j].y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 130) {
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.strokeStyle = `rgba(77,166,255,${0.055 * (1 - d / 130)})`;
+            ctx.lineWidth = .8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawHero);
+    }
+    drawHero();
+  </script>
+</body>
+</html>

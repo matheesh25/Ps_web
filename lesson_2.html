@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture 1 – Introduction to Professional Skills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#040f1f; --blue:#1154cc; --sky:#4da6ff; --sky2:#8dcfff;
+      --teal:#2dd4a0; --amber:#f5a623; --white:#ffffff;
+      --muted:rgba(255,255,255,0.52);
+      --cb:rgba(255,255,255,0.055); --cbr:rgba(255,255,255,0.085);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+    nav{position:fixed;top:0;left:0;width:100%;z-index:1000;height:66px;
+      display:flex;align-items:center;justify-content:space-between;padding:0 56px;
+      background:rgba(4,15,31,0.82);backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,0.07);}
+    .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:3px;color:var(--sky2);}
+    nav ul{list-style:none;display:flex;gap:6px;}
+    nav a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:13.5px;font-weight:500;
+      padding:7px 15px;border-radius:50px;transition:.25s;}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.09);}
+
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+      position:relative;overflow:hidden;}
+    #heroCanvas{position:absolute;inset:0;width:100%;height:100%;}
+    .hero-ghost{position:absolute;right:60px;bottom:70px;z-index:2;
+      font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(100px,18vw,210px);
+      line-height:1;letter-spacing:-10px;color:rgba(255,255,255,0.04);
+      user-select:none;pointer-events:none;}
+    .hero-inner{position:relative;z-index:3;padding:0 80px 70px;}
+    .chip{display:inline-flex;align-items:center;gap:8px;
+      background:rgba(77,166,255,0.1);border:1px solid rgba(77,166,255,0.28);
+      color:var(--sky2);font-size:11px;font-weight:500;letter-spacing:2.5px;
+      padding:5px 16px;border-radius:50px;text-transform:uppercase;margin-bottom:22px;}
+    .chip-dot{width:6px;height:6px;background:var(--sky);border-radius:50%;animation:blink 1.8s infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+    .hero-title{font-family:'Syne',sans-serif;font-size:clamp(44px,7vw,88px);
+      font-weight:800;line-height:.92;letter-spacing:-2px;margin-bottom:18px;}
+    .hero-title em{font-style:normal;color:var(--sky);}
+    .hero-sub{font-size:17px;color:var(--muted);font-weight:300;font-style:italic;
+      max-width:520px;line-height:1.7;margin-bottom:34px;}
+    .meta-row{display:flex;gap:12px;flex-wrap:wrap;}
+    .meta-chip{display:flex;flex-direction:column;gap:2px;
+      background:rgba(255,255,255,0.065);border:1px solid rgba(255,255,255,0.1);
+      border-radius:14px;padding:10px 18px;}
+    .meta-chip span{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;}
+    .meta-chip strong{font-size:14px;font-weight:500;}
+
+    .wrap{max-width:1220px;margin:0 auto;width:100%;padding:80px 80px;}
+    .divider{height:1px;margin:0 80px;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);}
+    .sec-label{font-size:11px;font-weight:500;letter-spacing:3px;color:var(--sky);
+      text-transform:uppercase;display:block;margin-bottom:10px;}
+    .sec-title{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;
+      line-height:1.05;margin-bottom:10px;}
+    .sec-sub{color:var(--muted);font-size:15px;line-height:1.75;
+      max-width:600px;margin-bottom:44px;}
+
+    .img-2col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+    .img-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px;}
+
+    .img-card{border-radius:20px;overflow:hidden;position:relative;background:var(--cb);
+      border:1px solid var(--cbr);}
+    .img-card img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .5s;}
+    .img-card:hover img{transform:scale(1.05);}
+    .img-label{padding:14px 18px 16px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,0.7);}
+
+    .side-card{display:flex;background:var(--cb);border:1px solid var(--cbr);
+      border-radius:22px;overflow:hidden;margin-bottom:20px;}
+    .side-card-img{width:40%;flex-shrink:0;overflow:hidden;}
+    .side-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .side-card:hover .side-card-img img{transform:scale(1.05);}
+    .side-card-body{padding:30px 32px;display:flex;flex-direction:column;justify-content:center;}
+    .side-card-body .note-num{font-size:10px;font-weight:700;letter-spacing:2px;
+      color:var(--sky);text-transform:uppercase;display:block;margin-bottom:8px;}
+    .side-card-body h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;
+      margin-bottom:10px;line-height:1.2;}
+    .side-card-body p{font-size:14px;color:rgba(255,255,255,0.62);line-height:1.75;}
+
+    .skills-rows{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+    .sk-row{display:flex;align-items:center;gap:18px;
+      background:var(--cb);border:1px solid var(--cbr);
+      border-radius:16px;padding:18px 24px;transition:border-color .25s,transform .25s;}
+    .sk-row:hover{border-color:rgba(77,166,255,0.3);transform:translateX(5px);}
+    .sk-num{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;
+      color:var(--sky);letter-spacing:1px;flex-shrink:0;width:26px;}
+    .sk-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;
+      flex-shrink:0;min-width:200px;}
+    .sk-desc{font-size:14px;color:rgba(255,255,255,0.58);line-height:1.55;}
+
+    .type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px;}
+    .type-card{background:var(--cb);border:1px solid var(--cbr);border-radius:20px;padding:26px 24px;}
+    .type-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;
+      text-transform:uppercase;padding:4px 12px;border-radius:50px;margin-bottom:14px;}
+    .tc .type-tag{background:rgba(77,166,255,0.12);color:var(--sky);border:1px solid rgba(77,166,255,0.25);}
+    .ss .type-tag{background:rgba(45,212,160,0.12);color:var(--teal);border:1px solid rgba(45,212,160,0.25);}
+    .tr .type-tag{background:rgba(245,166,35,0.12);color:var(--amber);border:1px solid rgba(245,166,35,0.25);}
+    .type-card h4{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;}
+    .type-card p{font-size:14px;color:rgba(255,255,255,0.58);line-height:1.7;}
+
+    .vbac-wrap{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+    .vbac{background:var(--cb);border:1px solid var(--cbr);border-radius:20px;overflow:hidden;}
+    .vbac-head{display:flex;align-items:center;justify-content:space-between;
+      padding:20px 26px;cursor:pointer;user-select:none;}
+    .vbac-head:hover{background:rgba(255,255,255,0.03);}
+    .vbac-left{display:flex;align-items:center;gap:14px;}
+    .vbac-icon{font-size:22px;}
+    .vbac-head h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;}
+    .vbac-head p{font-size:13px;color:var(--muted);margin-top:3px;}
+    .vbac-arrow{color:var(--muted);font-size:18px;transition:transform .3s;flex-shrink:0;}
+    .vbac.open .vbac-arrow{transform:rotate(90deg);}
+    .vbac-body{display:none;padding:4px 26px 22px;}
+    .vbac.open .vbac-body{display:block;}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;}
+    .chip2{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+      border-radius:50px;padding:7px 16px;font-size:13px;}
+    .chip2 strong{font-weight:700;color:#fff;}
+    .chip2 span{color:rgba(255,255,255,0.55);}
+
+    .johari-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:20px;}
+    .johari-text{background:var(--cb);border:1px solid var(--cbr);border-radius:22px;padding:30px 32px;}
+    .johari-text h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:12px;}
+    .johari-text p{font-size:14px;color:rgba(255,255,255,0.62);line-height:1.75;margin-bottom:10px;}
+    .johari-credit{font-size:11px;color:var(--muted);font-style:italic;margin-top:6px;}
+
+    .johari-grid-card{background:var(--cb);border:1px solid var(--cbr);border-radius:22px;padding:22px;}
+    .jg{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+    .jaxis-top{display:grid;grid-template-columns:40px 1fr 1fr;margin-bottom:4px;}
+    .jaxis-lbl{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;text-align:center;padding:2px 0;}
+    .jg-wrap{display:grid;grid-template-columns:40px 1fr 1fr;gap:3px;}
+    .j-vert{display:flex;flex-direction:column;gap:3px;}
+    .j-vert-lbl{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;
+      writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+      flex:1;display:flex;align-items:center;justify-content:center;}
+    .jcells{display:grid;grid-template-columns:1fr 1fr;gap:3px;grid-column:2/4;}
+    .jq{padding:18px 16px;min-height:110px;display:flex;flex-direction:column;gap:6px;}
+    .jq.arena{background:rgba(17,84,204,0.28);border:1px solid rgba(77,166,255,0.2);border-radius:14px 0 0 0;}
+    .jq.blind{background:rgba(245,166,35,0.16);border:1px solid rgba(245,166,35,0.2);border-radius:0 14px 0 0;}
+    .jq.hidden{background:rgba(45,212,160,0.13);border:1px solid rgba(45,212,160,0.2);border-radius:0 0 0 14px;}
+    .jq.unknown{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:0 0 14px 0;}
+    .jq-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;}
+    .jq.arena .jq-label{color:var(--sky);}
+    .jq.blind .jq-label{color:var(--amber);}
+    .jq.hidden .jq-label{color:var(--teal);}
+    .jq.unknown .jq-label{color:rgba(255,255,255,0.35);}
+    .jq-desc{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;}
+
+    .activity-card{background:linear-gradient(135deg,rgba(17,84,204,0.16),rgba(45,212,160,0.07));
+      border:1px solid rgba(77,166,255,0.2);border-radius:22px;padding:32px 36px;
+      display:flex;align-items:center;gap:28px;margin-bottom:20px;}
+    .act-icon{font-size:42px;flex-shrink:0;}
+    .activity-card h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;}
+    .activity-card p{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;}
+
+    .imp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px;}
+    .imp-card{background:var(--cb);border:1px solid var(--cbr);border-radius:20px;padding:26px 24px;transition:transform .3s;}
+    .imp-card:hover{transform:translateY(-4px);}
+    .imp-n{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;
+      color:rgba(255,255,255,0.07);line-height:1;margin-bottom:12px;}
+    .imp-card h4{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;}
+    .imp-card p{font-size:14px;color:rgba(255,255,255,0.58);line-height:1.7;}
+
+    .tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+    .tip{background:var(--cb);border:1px solid var(--cbr);border-radius:18px;
+      padding:22px 24px;display:flex;gap:16px;align-items:flex-start;}
+    .tip-ic{width:40px;height:40px;border-radius:11px;flex-shrink:0;font-size:18px;
+      background:rgba(77,166,255,0.1);border:1px solid rgba(77,166,255,0.18);
+      display:flex;align-items:center;justify-content:center;}
+    .tip h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;}
+    .tip p{font-size:14px;color:rgba(255,255,255,0.58);line-height:1.65;}
+
+    .reflection{background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.15);
+      border-radius:22px;padding:44px 50px;display:flex;gap:40px;align-items:center;}
+    .refl-icon{font-size:54px;flex-shrink:0;}
+    .reflection h3{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:12px;}
+    .reflection p{font-size:14.5px;color:rgba(255,255,255,0.66);line-height:1.8;}
+
+    .back-row{padding:28px 80px 56px;max-width:1220px;margin:0 auto;}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;
+      background:var(--cb);border:1px solid var(--cbr);color:var(--sky2);
+      text-decoration:none;font-size:14px;font-weight:500;
+      padding:11px 24px;border-radius:50px;transition:.25s;}
+    .back-btn:hover{background:rgba(255,255,255,0.1);transform:translateX(-3px);}
+
+    @media(max-width:900px){
+      nav{padding:0 22px;} nav ul{gap:2px;}
+      .hero-inner{padding:0 28px 60px;} .wrap{padding:60px 28px;}
+      .divider{margin:0 28px;}
+      .img-2col,.img-3col,.type-grid,.tips-grid,.johari-wrap,.imp-grid{grid-template-columns:1fr;}
+      .skills-rows .sk-name{min-width:auto;}
+      .side-card{flex-direction:column;}
+      .side-card-img{width:100%;height:200px;}
+      .reflection{flex-direction:column;padding:30px 24px;gap:20px;}
+      .hero-ghost{display:none;} .back-row{padding:20px 28px 48px;}
+    }
+    @media(max-width:600px){
+      .hero-title{font-size:42px;} .sec-title{font-size:28px;}
+      .sk-row{flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PORTFOLIO</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html">About Me</a></li>
+    <li><a href="index.html">Module</a></li>
+    <li><a href="index.html">Lectures</a></li>
+    <li><a href="index.html">Skills</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-ghost">01</div>
+  <div class="hero-inner">
+    <div class="chip"><div class="chip-dot"></div>Lecturer in Charge · Personal Skills</div>
+    <h1 class="hero-title">Introduction to<br><em>Professional Skills</em></h1>
+    <p class="hero-sub">Professional skills are the abilities that help people work effectively with others and succeed in their careers. These skills include communication, teamwork, leadership, problem-solving, and time management. They are important for both academic and professional success.</p>
+    <div class="meta-row">
+      <div class="meta-chip"><span>Lecture</span><strong>01</strong></div>
+      <div class="meta-chip"><span>Type</span><strong>Lecturer in Charge</strong></div>
+      <div class="meta-chip"><span>Module</span><strong>Personal Skills</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT ARE PROFESSIONAL SKILLS -->
+<div class="wrap">
+  <span class="sec-label">What We Learned</span>
+  <h2 class="sec-title">What Are Professional Skills?</h2>
+  <p class="sec-sub">Professional skills help people perform better at work and build positive relationships. They improve confidence, productivity, and the ability to handle challenges in different situations.</p>
+
+  <div class="img-2col">
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop" alt="Professional Skills">
+      <div class="img-label">Professional Skills in the workplace</div>
+    </div>
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&auto=format&fit=crop" alt="Employability Skills">
+      <div class="img-label">Employability Skills</div>
+    </div>
+  </div>
+
+  <div class="side-card">
+    <div class="side-card-img">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&auto=format&fit=crop" alt="Skills Overview">
+    </div>
+    <div class="side-card-body">
+      <span class="note-num">Key Idea</span>
+      <h3>Professional Skills</h3>
+      <p>Also called soft skills — these are non-technical, people-based abilities that help you succeed at work. They are transferable, meaning they work across every industry and every job.</p>
+    </div>
+  </div>
+
+  <div class="side-card" style="flex-direction:row-reverse;">
+    <div class="side-card-img">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&auto=format&fit=crop" alt="Employability">
+    </div>
+    <div class="side-card-body">
+      <span class="note-num">Key Idea</span>
+      <h3>Employability Skills</h3>
+      <p>The qualities employers look for beyond your degree. Things like communication, teamwork, and problem-solving — they are what sets two equally qualified candidates apart.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS NEEDED -->
+<div class="wrap">
+  <span class="sec-label">Skills for Employment</span>
+  <h2 class="sec-title">6 Skills Every Employer Wants</h2>
+  <p class="sec-sub">These are the core skills the lecture covered as essential for any workplace.</p>
+
+  <div class="skills-rows">
+    <div class="sk-row">
+      <span class="sk-num">01</span>
+      <span class="sk-name">Communication</span>
+      <span class="sk-desc">Good communication means sharing ideas clearly and listening carefully to others. Effective communication helps avoid misunderstandings and improves teamwork and relationships.</span>
+    </div>
+    <div class="sk-row">
+      <span class="sk-num">02</span>
+      <span class="sk-name">Critical Thinking</span>
+      <span class="sk-desc">Analysing problems carefully and finding the right solution not just any solution.</span>
+    </div>
+    <div class="sk-row">
+      <span class="sk-num">03</span>
+      <span class="sk-name">Teamwork</span>
+      <span class="sk-desc">Teamwork involves working together to achieve a common goal. Successful teamwork requires cooperation, respect, trust, and the ability to support other team members.</span>
+    </div>
+    <div class="sk-row">
+      <span class="sk-num">04</span>
+      <span class="sk-name">Adaptability</span>
+      <span class="sk-desc">Staying positive and productive when things change.</span>
+    </div>
+    <div class="sk-row">
+      <span class="sk-num">05</span>
+      <span class="sk-name">Time Management</span>
+      <span class="sk-desc">Time management is the ability to organize tasks and use time effectively. Planning work, setting priorities, and meeting deadlines help improve productivity and reduce stress.</span>
+    </div>
+    <div class="sk-row">
+      <span class="sk-num">06</span>
+      <span class="sk-name">Leadership</span>
+      <span class="sk-desc">Motivating others and taking initiative — even without a title.</span>
+    </div>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card tc">
+      <span class="type-tag">Technical</span>
+      <h4>Technical Skills</h4>
+      <p>Job-specific knowledge like coding, accounting, or engineering — learned for a particular role.</p>
+    </div>
+    <div class="type-card ss">
+      <span class="type-tag">Soft Skills</span>
+      <h4>Soft Skills</h4>
+      <p>How you work and interact with people — communication, empathy, and collaboration.</p>
+    </div>
+    <div class="type-card tr">
+      <span class="type-tag">Transferable</span>
+      <h4>Transferable Skills</h4>
+      <p>Skills that travel with you — problem-solving, adaptability — across any industry or role.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VALUES BELIEFS ETC -->
+<div class="wrap">
+  <span class="sec-label">Understanding Yourself</span>
+  <h2 class="sec-title">Values, Beliefs, Attitudes &amp; Character</h2>
+  <p class="sec-sub">Our behaviour at work is shaped by who we are inside — these four things form our professional identity.</p>
+
+  <div class="img-3col" style="margin-bottom:28px;">
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=800&auto=format&fit=crop" alt="Values">
+      <div class="img-label">Values in action</div>
+    </div>
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop" alt="Beliefs">
+      <div class="img-label">Beliefs &amp; mindset</div>
+    </div>
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1543269664-647163e2e8b4?w=800&auto=format&fit=crop" alt="Character">
+      <div class="img-label">Building character</div>
+    </div>
+  </div>
+
+  <div class="vbac-wrap">
+    <div class="vbac open">
+      <div class="vbac-head" onclick="toggle(this)">
+        <div class="vbac-left">
+          <span class="vbac-icon">🧭</span>
+          <div><h3>Values</h3><p>Core principles that guide your decisions and how you treat others.</p></div>
+        </div>
+        <span class="vbac-arrow">›</span>
+      </div>
+      <div class="vbac-body">
+        <div class="chips">
+          <div class="chip2"><strong>Honesty</strong> <span>— truthful even when it is hard</span></div>
+          <div class="chip2"><strong>Integrity</strong> <span>— doing right when no one watches</span></div>
+          <div class="chip2"><strong>Respect</strong> <span>— treating everyone with dignity</span></div>
+          <div class="chip2"><strong>Responsibility</strong> <span>— owning your actions</span></div>
+          <div class="chip2"><strong>Compassion</strong> <span>— genuinely caring for others</span></div>
+          <div class="chip2"><strong>Courage</strong> <span>— standing up for what is right</span></div>
+          <div class="chip2"><strong>Fairness</strong> <span>— decisions without bias</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vbac">
+      <div class="vbac-head" onclick="toggle(this)">
+        <div class="vbac-left">
+          <span class="vbac-icon">💭</span>
+          <div><h3>Beliefs</h3><p>Deep personal assumptions about yourself and the world around you.</p></div>
+        </div>
+        <span class="vbac-arrow">›</span>
+      </div>
+      <div class="vbac-body">
+        <div class="chips">
+          <div class="chip2"><strong>Self-Efficacy</strong> <span>— "I can do this"</span></div>
+          <div class="chip2"><strong>Growth Mindset</strong> <span>— failure is a lesson</span></div>
+          <div class="chip2"><strong>Optimism</strong> <span>— expecting good outcomes with effort</span></div>
+          <div class="chip2"><strong>Self-Worth</strong> <span>— you have value and deserve respect</span></div>
+          <div class="chip2"><strong>Locus of Control</strong> <span>— your actions shape your future</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vbac">
+      <div class="vbac-head" onclick="toggle(this)">
+        <div class="vbac-left">
+          <span class="vbac-icon">🔄</span>
+          <div><h3>Attitudes</h3><p>Your tendency to respond positively or negatively — visible in daily behaviour.</p></div>
+        </div>
+        <span class="vbac-arrow">›</span>
+      </div>
+      <div class="vbac-body">
+        <div class="chips">
+          <div class="chip2"><strong>Positive Attitude</strong> <span>— energy in every challenge</span></div>
+          <div class="chip2"><strong>Open-Mindedness</strong> <span>— considering different views</span></div>
+          <div class="chip2"><strong>Tolerance</strong> <span>— accepting differences</span></div>
+          <div class="chip2"><strong>Confidence</strong> <span>— belief in your own abilities</span></div>
+          <div class="chip2"><strong>Empathy</strong> <span>— feeling what others feel</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vbac">
+      <div class="vbac-head" onclick="toggle(this)">
+        <div class="vbac-left">
+          <span class="vbac-icon">🏛️</span>
+          <div><h3>Character</h3><p>Moral qualities shown through consistent behaviour over time — not just words.</p></div>
+        </div>
+        <span class="vbac-arrow">›</span>
+      </div>
+      <div class="vbac-body">
+        <div class="chips">
+          <div class="chip2"><strong>Trustworthiness</strong> <span>— people can rely on you</span></div>
+          <div class="chip2"><strong>Responsibility</strong> <span>— accountable for choices</span></div>
+          <div class="chip2"><strong>Caring</strong> <span>— thinking about others' wellbeing</span></div>
+          <div class="chip2"><strong>Fairness</strong> <span>— treating everyone equally</span></div>
+          <div class="chip2"><strong>Courage</strong> <span>— brave in difficult situations</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- JOHARI WINDOW -->
+<div class="wrap">
+  <span class="sec-label">Class Activity</span>
+  <h2 class="sec-title">The Johari Window</h2>
+  <p class="sec-sub">A model for understanding yourself and how others see you — developed by Joseph Luft and Harrington Ingham in 1955.</p>
+
+  <div class="johari-wrap">
+    <div class="johari-text">
+      <h3>What is it?</h3>
+      <p>The Johari Window divides self-knowledge into four areas. Some things are visible to everyone, some only to others, some only to you, and some hidden from everyone.</p>
+      <p>In class, we selected words that describe ourselves. A partner did the same. Comparing the two revealed our blind spots — things others see about us that we never noticed ourselves.</p>
+      <div class="johari-credit">Luft &amp; Ingham, 1955</div>
+    </div>
+
+    <div class="johari-grid-card">
+      <div class="jaxis-top">
+        <div></div>
+        <div class="jaxis-lbl">Known to Self</div>
+        <div class="jaxis-lbl">Unknown to Self</div>
+      </div>
+      <div class="jg-wrap">
+        <div class="j-vert">
+          <div class="j-vert-lbl">Known to Others</div>
+          <div class="j-vert-lbl">Unknown to Others</div>
+        </div>
+        <div class="jcells">
+          <div class="jq arena">
+            <span class="jq-label">Arena</span>
+            <span class="jq-desc">Known to you and others — your open, visible self.</span>
+          </div>
+          <div class="jq blind">
+            <span class="jq-label">Blind Spot</span>
+            <span class="jq-desc">Others see it, you don't. Feedback helps shrink this.</span>
+          </div>
+          <div class="jq hidden">
+            <span class="jq-label">Hidden</span>
+            <span class="jq-desc">You know it, others don't. Sharing builds trust.</span>
+          </div>
+          <div class="jq unknown">
+            <span class="jq-label">Unknown</span>
+            <span class="jq-desc">Neither side knows — revealed through new experiences.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="act-icon">✍️</div>
+    <div>
+      <h3>Worksheet 01 — Pair Work</h3>
+      <p>We completed Worksheet 1 with a partner using the Johari Window. Each person picked words to describe themselves, then compared with what their partner chose. The differences showed our blind spots and hidden areas — a really honest and reflective exercise.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHY IT MATTERS + TIPS -->
+<div class="wrap">
+  <span class="sec-label">Why It Matters</span>
+  <h2 class="sec-title">Importance of Professional Skills</h2>
+  <p class="sec-sub">Three reasons why developing these skills genuinely changes your future.</p>
+
+  <div class="imp-grid">
+    <div class="imp-card">
+      <div class="imp-n">01</div>
+      <h4>Enhancing Employability</h4>
+      <p>When two candidates have the same degree, professional skills decide who gets the job.</p>
+    </div>
+    <div class="imp-card">
+      <div class="imp-n">02</div>
+      <h4>Workplace Success</h4>
+      <p>These skills make you enjoyable to work with — they reduce conflict and build a better team culture.</p>
+    </div>
+    <div class="imp-card">
+      <div class="imp-n">03</div>
+      <h4>Career Advancement</h4>
+      <p>People who keep developing these skills are trusted with more responsibility and promoted faster.</p>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip">
+      <div class="tip-ic">📚</div>
+      <div><h4>Keep Learning</h4><p>Short courses, workshops, and reading — people who grow fastest never stop being students.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-ic">🔁</div>
+      <div><h4>Practice in Real Life</h4><p>Apply your skills in group projects, class discussions, and everyday conversations.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-ic">💬</div>
+      <div><h4>Ask for Feedback</h4><p>Be open to feedback. The Johari Window showed us — others can see things we miss.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-ic">🚀</div>
+      <div><h4>Embrace Challenges</h4><p>Volunteer for the hard task. Growth happens at the edge of your comfort zone.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REFLECTION -->
+<div class="wrap">
+  <span class="sec-label">Personal Reflection</span>
+  <h2 class="sec-title">What I Took Away</h2>
+  <div class="reflection">
+    <div class="refl-icon">💡</div>
+    <div>
+      <h3>My Reflection</h3>
+      <p>This lecture helped me understand the importance of professional skills in both education and future careers. I learned that communication, teamwork, leadership, and time management are essential for success. The lecture encouraged me to improve these skills so that I can work more effectively with others and become a better professional in the future.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="back-row">
+  <a href="index.html" class="back-btn">← Back to Lectures</a>
+</div>
+
+<script>
+  const cv=document.getElementById('heroCanvas'), cx=cv.getContext('2d');
+  function rsz(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;}
+  rsz(); window.addEventListener('resize',rsz);
+  const pts=Array.from({length:55},()=>({
+    x:Math.random()*cv.width,y:Math.random()*cv.height,
+    r:Math.random()*14+3,vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55
+  }));
+  function drawC(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.fillStyle='#040f1f';cx.fillRect(0,0,cv.width,cv.height);
+    const g=cx.createRadialGradient(cv.width*.76,cv.height*.48,0,cv.width*.76,cv.height*.48,cv.width*.5);
+    g.addColorStop(0,'rgba(17,84,204,0.22)');g.addColorStop(1,'rgba(17,84,204,0)');
+    cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-30)p.x=cv.width+30;if(p.x>cv.width+30)p.x=-30;
+      if(p.y<-30)p.y=cv.height+30;if(p.y>cv.height+30)p.y=-30;
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      cx.fillStyle='rgba(77,166,255,0.065)';cx.fill();
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);
+        cx.strokeStyle=`rgba(77,166,255,${(1-d/120)*.055})`;cx.lineWidth=.7;cx.stroke();}
+    }
+    requestAnimationFrame(drawC);
+  }
+  drawC();
+
+  function toggle(h){h.parentElement.classList.toggle('open');}
+</script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Skills – Ishara Raviharee Weerasinghe</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#040f1f; --blue:#1154cc; --sky:#4da6ff; --sky2:#8dcfff;
+  --teal:#2dd4a0; --amber:#f5a623; --white:#ffffff; --coral:#ff6b6b;
+  --violet:#b57bff;
+  --muted:rgba(255,255,255,0.52);
+  --cb:rgba(255,255,255,0.045); --cbr:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;height:58px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+  background:rgba(4,15,31,0.85);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,0.06);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:3px;color:var(--sky2);}
+nav ul{list-style:none;display:flex;gap:2px;}
+nav a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;font-weight:500;
+  padding:6px 13px;border-radius:50px;transition:.2s;}
+nav a:hover{color:#fff;background:rgba(255,255,255,0.08);}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-ghost{position:absolute;right:40px;bottom:40px;z-index:2;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(70px,13vw,160px);
+  line-height:1;letter-spacing:-6px;color:rgba(255,255,255,0.03);user-select:none;pointer-events:none;}
+.hero-inner{position:relative;z-index:3;padding:0 72px 60px;}
+.chip{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(77,166,255,0.09);border:1px solid rgba(77,166,255,0.25);
+  color:var(--sky2);font-size:10.5px;font-weight:500;letter-spacing:2.5px;
+  padding:4px 14px;border-radius:50px;text-transform:uppercase;margin-bottom:20px;}
+.chip-dot{width:5px;height:5px;background:var(--sky);border-radius:50%;animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,82px);
+  font-weight:800;line-height:.93;letter-spacing:-2px;margin-bottom:16px;}
+.hero-title em{font-style:normal;color:var(--sky);}
+.hero-sub{font-size:16px;color:var(--muted);font-weight:300;font-style:italic;
+  max-width:480px;line-height:1.65;margin-bottom:28px;}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-chip{display:flex;flex-direction:column;gap:1px;
+  background:rgba(255,255,255,0.055);border:1px solid rgba(255,255,255,0.09);
+  border-radius:12px;padding:8px 15px;}
+.meta-chip span{font-size:9.5px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;}
+.meta-chip strong{font-size:13px;font-weight:500;}
+
+.wrap{max-width:1160px;margin:0 auto;width:100%;padding:60px 72px;}
+.divider{height:1px;margin:0 72px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);}
+.sec-label{font-size:10.5px;font-weight:500;letter-spacing:3px;color:var(--sky);text-transform:uppercase;display:block;margin-bottom:8px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;line-height:1.1;margin-bottom:8px;}
+.sec-sub{color:var(--muted);font-size:13.5px;line-height:1.7;max-width:560px;margin-bottom:28px;}
+
+/* OUTCOMES */
+.outcomes-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+.oc{background:rgba(77,166,255,0.06);border:1px solid rgba(77,166,255,0.16);
+  border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;}
+.oc-icon{font-size:18px;flex-shrink:0;}
+.oc p{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;}
+
+/* QUOTE */
+.quote-box{border-left:3px solid var(--sky);padding:16px 22px;margin-bottom:28px;
+  background:rgba(77,166,255,0.04);border-radius:0 12px 12px 0;}
+.quote-box p{font-size:14px;font-style:italic;color:rgba(255,255,255,0.7);line-height:1.75;}
+.quote-box cite{font-size:11px;color:var(--muted);margin-top:8px;display:block;font-style:normal;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+.info-card{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;padding:20px 20px;transition:border-color .2s,transform .2s;}
+.info-card:hover{border-color:rgba(77,166,255,0.22);transform:translateY(-2px);}
+.info-card-icon{font-size:24px;margin-bottom:10px;}
+.info-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:8px;}
+.info-card ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px;}
+.info-card li{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.5;
+  display:flex;gap:8px;align-items:flex-start;}
+.info-card li::before{content:'›';color:var(--sky);flex-shrink:0;}
+
+/* 3 QUESTIONS */
+.strategy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.sq{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;padding:18px 16px;
+  transition:border-color .2s,transform .2s;}
+.sq:hover{border-color:rgba(245,166,35,0.28);transform:translateY(-2px);}
+.sq-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:rgba(245,166,35,0.28);margin-bottom:8px;}
+.sq h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:6px;}
+.sq p{font-size:12.5px;color:rgba(255,255,255,0.52);line-height:1.55;}
+
+/* COMM BARS */
+.comm-box{background:rgba(45,212,160,0.04);border:1px solid rgba(45,212,160,0.13);
+  border-radius:16px;padding:24px 26px;margin-bottom:28px;}
+.comm-box h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:4px;}
+.comm-box .sub{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.comm-bars{display:flex;flex-direction:column;gap:14px;}
+.comm-bar-row{display:flex;align-items:center;gap:14px;}
+.comm-bar-label{font-size:13px;color:rgba(255,255,255,0.72);width:120px;flex-shrink:0;}
+.comm-bar-track{flex:1;background:rgba(255,255,255,0.07);border-radius:50px;height:10px;overflow:hidden;}
+.comm-bar-fill{height:10px;border-radius:50px;}
+.comm-pct{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;width:38px;text-align:right;}
+.comm-note{font-size:12.5px;color:var(--muted);margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,0.06);}
+
+/* 4 SKILLS PILLS */
+.skills-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;}
+.s4{background:var(--cb);border:1px solid var(--cbr);border-radius:12px;
+  padding:16px 14px;text-align:center;transition:border-color .2s,transform .2s;}
+.s4:hover{border-color:rgba(77,166,255,0.25);transform:translateY(-2px);}
+.s4-ic{font-size:22px;margin-bottom:8px;}
+.s4 h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;}
+
+/* SUCCESS vs FAIL */
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.sv-col{border-radius:14px;padding:20px 20px;}
+.sv-success{background:rgba(45,212,160,0.04);border:1px solid rgba(45,212,160,0.16);}
+.sv-fail{background:rgba(255,107,107,0.04);border:1px solid rgba(255,107,107,0.16);}
+.sv-col h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:12px;}
+.sv-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;}
+.sv-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.dot-teal{background:var(--teal);}
+.dot-coral{background:var(--coral);}
+.sv-item p{font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.5;}
+
+/* ACTIVE LISTENING */
+.listening-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px;}
+.lr{background:var(--cb);border:1px solid var(--cbr);border-radius:13px;
+  padding:16px 13px;text-align:center;transition:border-color .2s,transform .2s;}
+.lr:hover{border-color:rgba(181,123,255,0.28);transform:translateY(-2px);}
+.lr-letter{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--violet);margin-bottom:6px;}
+.lr h4{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;margin-bottom:4px;}
+.lr p{font-size:11px;color:rgba(255,255,255,0.48);line-height:1.5;}
+
+/* 6 C'S */
+.sixc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.c6{background:var(--cb);border:1px solid var(--cbr);border-radius:13px;
+  padding:16px 16px;transition:border-color .2s,transform .2s;}
+.c6:hover{border-color:rgba(77,166,255,0.22);transform:translateY(-2px);}
+.c6-letter{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;
+  color:var(--sky);opacity:.3;margin-bottom:4px;}
+.c6 h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:4px;}
+.c6 p{font-size:12px;color:rgba(255,255,255,0.52);line-height:1.55;}
+
+/* LANGUAGE TABS */
+.lang-tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;}
+.lt{background:var(--cb);border:1px solid var(--cbr);padding:6px 15px;border-radius:50px;
+  font-size:12.5px;font-weight:500;cursor:pointer;transition:.2s;user-select:none;}
+.lt.active,.lt:hover{background:rgba(77,166,255,0.1);border-color:rgba(77,166,255,0.28);color:var(--sky2);}
+.lang-panel{display:none;background:var(--cb);border:1px solid var(--cbr);
+  border-radius:14px;padding:18px 20px;margin-bottom:28px;}
+.lang-panel.active{display:block;}
+.phrase-list{display:flex;flex-direction:column;gap:6px;}
+.phrase{display:flex;gap:10px;align-items:flex-start;}
+.phrase::before{content:'›';color:var(--sky);font-size:14px;flex-shrink:0;padding-top:1px;}
+.phrase p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.55;font-style:italic;}
+
+/* STAR */
+.star-box{background:rgba(245,166,35,0.04);border:1px solid rgba(245,166,35,0.13);
+  border-radius:16px;padding:24px 26px;margin-bottom:24px;}
+.star-box h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:4px;}
+.star-box .sub{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.star-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.star-step{background:rgba(255,255,255,0.03);border:1px solid rgba(245,166,35,0.13);
+  border-radius:12px;padding:16px 14px;text-align:center;}
+.star-letter{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--amber);line-height:1;margin-bottom:6px;}
+.star-step h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;}
+.star-step p{font-size:11.5px;color:rgba(255,255,255,0.48);line-height:1.55;}
+.signpost{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px;padding:14px 18px;}
+.signpost p{font-size:13px;color:rgba(255,255,255,0.52);line-height:1.75;font-style:italic;}
+.signpost strong{color:rgba(255,255,255,0.82);font-style:normal;}
+
+/* EXAMPLE */
+.example-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;padding:20px 24px;margin-bottom:28px;}
+.eq{font-size:11px;font-weight:600;color:var(--sky);letter-spacing:1.5px;margin-bottom:12px;text-transform:uppercase;}
+.ea{font-size:13.5px;color:rgba(255,255,255,0.68);line-height:1.8;}
+.tag{background:rgba(77,166,255,0.12);color:var(--sky2);padding:2px 8px;border-radius:5px;font-weight:500;font-style:normal;font-size:12px;}
+
+/* STRUCTURE STAGES */
+.struct-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;}
+.struct{background:var(--cb);border:1px solid var(--cbr);border-radius:12px;
+  padding:16px 14px;text-align:center;transition:border-color .2s,transform .2s;}
+.struct:hover{border-color:rgba(77,166,255,0.25);transform:translateY(-2px);}
+.struct-n{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:5px;}
+.struct h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;}
+
+/* ATTIRE */
+.attire-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.at-col{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;padding:18px 18px;}
+.at-col h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:12px;}
+.at-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;}
+.at-item::before{content:'›';color:var(--sky);font-size:14px;flex-shrink:0;margin-top:-1px;}
+.at-item p{font-size:12.5px;color:rgba(255,255,255,0.62);line-height:1.5;}
+
+/* CHECKLIST */
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:28px;}
+.cli{background:var(--cb);border:1px solid var(--cbr);border-radius:11px;
+  padding:11px 15px;display:flex;gap:10px;align-items:center;font-size:13px;color:rgba(255,255,255,0.68);}
+.cli-box{width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(77,166,255,0.32);
+  background:rgba(77,166,255,0.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;}
+
+/* EVAL */
+.eval-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.eval-block{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;padding:18px 18px;}
+.eval-block h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:12px;color:var(--sky2);}
+.eval-item{display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12.5px;color:rgba(255,255,255,0.62);}
+.eval-item:last-child{border-bottom:none;}
+.scale{font-size:11px;color:var(--muted);white-space:nowrap;margin-left:8px;}
+
+/* REFLECTION */
+.reflection{background:rgba(45,212,160,0.05);border:1px solid rgba(45,212,160,0.13);
+  border-radius:16px;padding:24px 30px;display:flex;gap:22px;align-items:flex-start;}
+.refl-icon{font-size:32px;flex-shrink:0;padding-top:2px;}
+.reflection h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:10px;}
+.refl-lines{display:flex;flex-direction:column;gap:7px;}
+.refl-line{display:flex;gap:8px;align-items:flex-start;}
+.refl-line::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:7px;}
+.refl-line p{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.65;}
+
+.back-row{padding:16px 72px 44px;max-width:1160px;margin:0 auto;}
+.back-btn{display:inline-flex;align-items:center;gap:7px;background:var(--cb);border:1px solid var(--cbr);
+  color:var(--sky2);text-decoration:none;font-size:13px;font-weight:500;padding:9px 20px;border-radius:50px;transition:.2s;}
+.back-btn:hover{background:rgba(255,255,255,0.09);transform:translateX(-3px);}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .hero-inner{padding:0 24px 52px;} .wrap{padding:44px 24px;} .divider{margin:0 24px;}
+  .two-col,.sv-grid,.attire-grid,.eval-wrap,.checklist,.outcomes-grid{grid-template-columns:1fr;}
+  .strategy-grid,.sixc-grid{grid-template-columns:1fr 1fr;}
+  .skills-4,.listening-row,.struct-row,.star-steps{grid-template-columns:1fr 1fr;}
+  .reflection{flex-direction:column;padding:20px;gap:12px;}
+  .hero-ghost{display:none;} .back-row{padding:14px 24px 36px;}
+}
+@media(max-width:600px){
+  .hero-title{font-size:38px;} .sec-title{font-size:24px;}
+  .strategy-grid,.sixc-grid,.skills-4,.listening-row,.struct-row,.star-steps{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PORTFOLIO</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html">About Me</a></li>
+    <li><a href="index.html">Module</a></li>
+    <li><a href="index.html">Lectures</a></li>
+    <li><a href="index.html">Skills</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-ghost">INTERVIEW</div>
+  <div class="hero-inner">
+    <div class="chip"><div class="chip-dot"></div>Personal Skills · Lecture</div>
+    <h1 class="hero-title">Interview<br><em>Skills</em></h1>
+    <p class="hero-sub">Prepare well. Communicate clearly. Get the job.</p>
+    <div class="meta-row">
+      <div class="meta-chip"><span>Lecture</span><strong>04</strong></div>
+      <div class="meta-chip"><span>Type</span><strong>Lecturer in Charge</strong></div>
+      <div class="meta-chip"><span>Module</span><strong>Personal Skills</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<div class="wrap">
+  <span class="sec-label">Learning Goals</span>
+  <h2 class="sec-title">What This Lecture Covers</h2>
+  <p class="sec-sub">Two key skills you'll develop.</p>
+  <div class="outcomes-grid">
+    <div class="oc"><div class="oc-icon">🗣️</div><p>Understand how verbal and non-verbal communication affect interview success</p></div>
+    <div class="oc"><div class="oc-icon">🎯</div><p>Use practical communication strategies to handle a job interview with confidence</p></div>
+  </div>
+  <div class="quote-box">
+    <p>"Interviews are scary — but when you prepare well, you can use that energy to put your best foot forward."</p>
+    <cite>— Locker & Kaczmarek, Business Communication (2007)</cite>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHAT IS AN INTERVIEW -->
+<div class="wrap">
+  <span class="sec-label">The Basics</span>
+  <h2 class="sec-title">What is a Job Interview?</h2>
+  <p class="sec-sub">It's a two-way conversation — not just an interrogation.</p>
+  <div class="two-col">
+    <div class="info-card">
+      <div class="info-card-icon">🏢</div>
+      <h3>What the Interviewer Wants</h3>
+      <ul>
+        <li>Find out your skills and experience</li>
+        <li>See if you're the right fit for the role</li>
+        <li>Build a picture of you as a person</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🙋</div>
+      <h3>What You Want</h3>
+      <ul>
+        <li>Learn about the job and team</li>
+        <li>Understand the working environment</li>
+        <li>See if the role matches your goals</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STRATEGY -->
+<div class="wrap">
+  <span class="sec-label">Preparation</span>
+  <h2 class="sec-title">Your Interview Strategy</h2>
+  <p class="sec-sub">Answer these 3 questions before every interview.</p>
+  <div class="strategy-grid">
+    <div class="sq">
+      <div class="sq-num">01</div>
+      <h4>What should they know about me?</h4>
+      <p>Pick your top strengths and best examples that match this specific role.</p>
+    </div>
+    <div class="sq">
+      <div class="sq-num">02</div>
+      <h4>What weaknesses should I address?</h4>
+      <p>Know your gaps. Frame them as areas you're actively improving.</p>
+    </div>
+    <div class="sq">
+      <div class="sq-num">03</div>
+      <h4>What do I need to find out?</h4>
+      <p>Research the company. Know their values, culture, and what the job actually involves.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMMUNICATION -->
+<div class="wrap">
+  <span class="sec-label">Communication</span>
+  <h2 class="sec-title">How You Communicate Matters</h2>
+  <p class="sec-sub">Most of what you "say" in an interview isn't spoken at all.</p>
+  <div class="comm-box">
+    <h3>How We Really Communicate</h3>
+    <p class="sub">Research shows only 7% of communication comes from the actual words you use.</p>
+    <div class="comm-bars">
+      <div class="comm-bar-row">
+        <div class="comm-bar-label">Body Language</div>
+        <div class="comm-bar-track"><div class="comm-bar-fill" style="width:55%;background:var(--sky);"></div></div>
+        <div class="comm-pct" style="color:var(--sky);">55%</div>
+      </div>
+      <div class="comm-bar-row">
+        <div class="comm-bar-label">Tone of Voice</div>
+        <div class="comm-bar-track"><div class="comm-bar-fill" style="width:38%;background:var(--teal);"></div></div>
+        <div class="comm-pct" style="color:var(--teal);">38%</div>
+      </div>
+      <div class="comm-bar-row">
+        <div class="comm-bar-label">Words Alone</div>
+        <div class="comm-bar-track"><div class="comm-bar-fill" style="width:7%;background:var(--amber);"></div></div>
+        <div class="comm-pct" style="color:var(--amber);">7%</div>
+      </div>
+    </div>
+    <p class="comm-note">How you look and sound matters more than what you say. Eye contact, posture, and tone all leave a strong impression.</p>
+  </div>
+  <div class="skills-4">
+    <div class="s4"><div class="s4-ic">🤝</div><h4>Non-Verbal</h4></div>
+    <div class="s4"><div class="s4-ic">👂</div><h4>Active Listening</h4></div>
+    <div class="s4"><div class="s4-ic">💬</div><h4>Responding</h4></div>
+    <div class="s4"><div class="s4-ic">❓</div><h4>Questioning</h4></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SUCCESS vs FAIL -->
+<div class="wrap">
+  <span class="sec-label">What Research Shows</span>
+  <h2 class="sec-title">Who Gets the Job</h2>
+  <p class="sec-sub">Studies show a clear pattern between candidates who succeed and those who don't.</p>
+  <div class="sv-grid">
+    <div class="sv-col sv-success">
+      <h3 style="color:var(--teal);">✅ Successful Candidates</h3>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Clear about the role they wanted</p></div>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Used the company name naturally</p></div>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Had clearly researched the company</p></div>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Made eye contact and smiled</p></div>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Used relevant technical language</p></div>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Asked thoughtful questions</p></div>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Gave specific examples with evidence</p></div>
+      <div class="sv-item"><div class="sv-dot dot-teal"></div><p>Spoke more than the interviewer</p></div>
+    </div>
+    <div class="sv-col sv-fail">
+      <h3 style="color:var(--coral);">❌ Unsuccessful Candidates</h3>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Vague about what role they wanted</p></div>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Never used the company name</p></div>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Clearly hadn't done research</p></div>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Little or no eye contact</p></div>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Avoided technical or industry language</p></div>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Asked few or no questions</p></div>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Short, vague, unsupported answers</p></div>
+      <div class="sv-item"><div class="sv-dot dot-coral"></div><p>Flat, unenthusiastic tone</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ACTIVE LISTENING -->
+<div class="wrap">
+  <span class="sec-label">Listening</span>
+  <h2 class="sec-title">Active Listening</h2>
+  <p class="sec-sub">Good listening leads to better answers. Don't underestimate it.</p>
+  <div class="listening-row">
+    <div class="lr"><div class="lr-letter">A</div><h4>Pay Attention</h4><p>Give full focus to the interviewer</p></div>
+    <div class="lr"><div class="lr-letter">B</div><h4>Show It</h4><p>Nod, make eye contact, give small cues</p></div>
+    <div class="lr"><div class="lr-letter">C</div><h4>Ask If Unsure</h4><p>It's fine to ask for clarification</p></div>
+    <div class="lr"><div class="lr-letter">D</div><h4>Don't Rush</h4><p>Let them finish before you start thinking</p></div>
+    <div class="lr"><div class="lr-letter">E</div><h4>Answer Properly</h4><p>Make sure you actually address the question</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 6 C'S -->
+<div class="wrap">
+  <span class="sec-label">Effective Communication</span>
+  <h2 class="sec-title">The 6 C's of Good Answers</h2>
+  <p class="sec-sub">Every answer you give should tick all six of these.</p>
+  <div class="sixc-grid">
+    <div class="c6"><div class="c6-letter">C</div><h4>Clear</h4><p>Easy to follow and understand</p></div>
+    <div class="c6"><div class="c6-letter">C</div><h4>Concise</h4><p>Don't ramble — get to the point</p></div>
+    <div class="c6"><div class="c6-letter">C</div><h4>Correct</h4><p>Accurate — no misleading information</p></div>
+    <div class="c6"><div class="c6-letter">C</div><h4>Complete</h4><p>Give all the information needed</p></div>
+    <div class="c6"><div class="c6-letter">C</div><h4>Concrete</h4><p>Use real examples, not vague generalities</p></div>
+    <div class="c6"><div class="c6-letter">C</div><h4>Courteous</h4><p>Stay polite and show a positive attitude</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LANGUAGE PHRASES -->
+<div class="wrap">
+  <span class="sec-label">Useful Phrases</span>
+  <h2 class="sec-title">What to Say in Interviews</h2>
+  <p class="sec-sub">Having phrases ready means you won't freeze when it matters.</p>
+  <div class="lang-tabs">
+    <div class="lt active" onclick="showTab('strengths',this)">Strengths</div>
+    <div class="lt" onclick="showTab('education',this)">Education</div>
+    <div class="lt" onclick="showTab('experience',this)">Experience</div>
+    <div class="lt" onclick="showTab('goals',this)">Future Goals</div>
+    <div class="lt" onclick="showTab('opinion',this)">Opinions</div>
+  </div>
+  <div id="strengths" class="lang-panel active">
+    <div class="phrase-list">
+      <div class="phrase"><p>"I'm good at meeting deadlines."</p></div>
+      <div class="phrase"><p>"I work well under pressure."</p></div>
+      <div class="phrase"><p>"My main strength is communicating effectively."</p></div>
+      <div class="phrase"><p>"I have a flair for problem-solving."</p></div>
+      <div class="phrase"><p>"I am passionate about…"</p></div>
+    </div>
+  </div>
+  <div id="education" class="lang-panel">
+    <div class="phrase-list">
+      <div class="phrase"><p>"I have a degree in journalism."</p></div>
+      <div class="phrase"><p>"I completed a diploma in graphic design."</p></div>
+      <div class="phrase"><p>"I recently graduated from the University of Kelaniya with a degree in Marketing."</p></div>
+      <div class="phrase"><p>"I have studied up to diploma level in…"</p></div>
+    </div>
+  </div>
+  <div id="experience" class="lang-panel">
+    <div class="phrase-list">
+      <div class="phrase"><p>"I have five years of experience as a…"</p></div>
+      <div class="phrase"><p>"I have worked in the retail industry for…"</p></div>
+      <div class="phrase"><p>"From 2020 to 2023, I worked as…"</p></div>
+      <div class="phrase"><p>"At university, I volunteered as a…"</p></div>
+    </div>
+  </div>
+  <div id="goals" class="lang-panel">
+    <div class="phrase-list">
+      <div class="phrase"><p>"I'm looking to develop my skills as an accountant."</p></div>
+      <div class="phrase"><p>"I want to grow my career in hospitality."</p></div>
+      <div class="phrase"><p>"I feel my skills are a great fit for your team because…"</p></div>
+    </div>
+  </div>
+  <div id="opinion" class="lang-panel">
+    <div class="phrase-list">
+      <div class="phrase"><p>"In my opinion…"</p></div>
+      <div class="phrase"><p>"From my point of view…"</p></div>
+      <div class="phrase"><p>"To the best of my knowledge…"</p></div>
+      <div class="phrase"><p>"I firmly believe that…"</p></div>
+      <div class="phrase"><p>"It seems to me that…"</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STRUCTURE + STAR -->
+<div class="wrap">
+  <span class="sec-label">Structure</span>
+  <h2 class="sec-title">Interview Flow & the STAR Method</h2>
+  <p class="sec-sub">Every interview follows a structure — and so should your answers.</p>
+  <div class="struct-row">
+    <div class="struct"><div class="struct-n">Stage 1</div><h4>Introduction</h4></div>
+    <div class="struct"><div class="struct-n">Stage 2</div><h4>Evidence & Examples</h4></div>
+    <div class="struct"><div class="struct-n">Stage 3</div><h4>Your Questions</h4></div>
+    <div class="struct"><div class="struct-n">Stage 4</div><h4>Closure</h4></div>
+  </div>
+  <div class="star-box">
+    <h3>The STAR Method</h3>
+    <p class="sub">Use this for any "Tell me about a time when…" question.</p>
+    <div class="star-steps">
+      <div class="star-step"><div class="star-letter">S</div><h4>Situation</h4><p>Set the scene briefly</p></div>
+      <div class="star-step"><div class="star-letter">T</div><h4>Target</h4><p>What were you trying to achieve?</p></div>
+      <div class="star-step"><div class="star-letter">A</div><h4>Action</h4><p>What did you do specifically?</p></div>
+      <div class="star-step"><div class="star-letter">R</div><h4>Result</h4><p>What was the outcome?</p></div>
+    </div>
+    <div class="signpost">
+      <p><strong>Template:</strong> "I'm going to tell you about a time when I… My goal was… I did three things… As a result…"</p>
+    </div>
+  </div>
+  <div class="example-box">
+    <div class="eq">Example → "Tell me about a challenge you've faced."</div>
+    <p class="ea">
+      <span class="tag">Situation</span> My boss was unexpectedly absent on the day a major client project was due at 5PM. We were behind schedule.<br><br>
+      <span class="tag">Target</span> Get the project finished and delivered on time without management present.<br><br>
+      <span class="tag">Action</span> I took the lead, delegated tasks to four team members based on their strengths, and reorganised my own work to help out.<br><br>
+      <span class="tag">Result</span> We delivered on time. I went on to lead more projects and became a stronger project manager as a result.
+    </p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PREP -->
+<div class="wrap">
+  <span class="sec-label">Practical Preparation</span>
+  <h2 class="sec-title">Before the Interview</h2>
+  <p class="sec-sub">Small practical details make a big difference to your confidence on the day.</p>
+  <div class="attire-grid">
+    <div class="at-col">
+      <h3>👔 What to Wear</h3>
+      <div class="at-item"><p>Research the company culture first</p></div>
+      <div class="at-item"><p>When in doubt, dress one level smarter than usual</p></div>
+      <div class="at-item"><p>Clothes should be clean, pressed, and well-fitting</p></div>
+      <div class="at-item"><p>Avoid strong perfume or very casual items</p></div>
+    </div>
+    <div class="at-col">
+      <h3>🗺 Getting There</h3>
+      <div class="at-item"><p>Plan your route and do a test run if needed</p></div>
+      <div class="at-item"><p>Aim to arrive 10–15 minutes early</p></div>
+      <div class="at-item"><p>Save the address and contact number</p></div>
+      <div class="at-item"><p>If you'll be late, call ahead straight away</p></div>
+    </div>
+  </div>
+  <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:12px;">📋 What to Bring</h3>
+  <div class="checklist">
+    <div class="cli"><div class="cli-box">✓</div>Printed copies of your CV (at least 2)</div>
+    <div class="cli"><div class="cli-box">✓</div>The job description and your notes</div>
+    <div class="cli"><div class="cli-box">✓</div>Portfolio, certificates, or references (if asked)</div>
+    <div class="cli"><div class="cli-box">✓</div>Your prepared questions for the interviewer</div>
+    <div class="cli"><div class="cli-box">✓</div>A pen and small notepad</div>
+    <div class="cli"><div class="cli-box">✓</div>Photo ID if required</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EVAL -->
+<div class="wrap">
+  <span class="sec-label">Mock Interviews</span>
+  <h2 class="sec-title">How You're Evaluated</h2>
+  <p class="sec-sub">Peers rate each other on these criteria. This rubric also applies to Assignment 1.</p>
+  <div class="eval-wrap">
+    <div class="eval-block">
+      <h3>Non-Verbal</h3>
+      <div class="eval-item"><span>Dressed appropriately</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Firm handshake</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Maintained eye contact</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Good posture</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Didn't fidget</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Used hands for emphasis</span><span class="scale">1 → 5</span></div>
+    </div>
+    <div class="eval-block">
+      <h3>Verbal</h3>
+      <div class="eval-item"><span>Listened to questions carefully</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Answered fully but briefly</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Showed company knowledge</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Asked good questions</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Showed enthusiasm</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Avoided filler words ("um", "like")</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Spoke clearly and at good volume</span><span class="scale">1 → 5</span></div>
+      <div class="eval-item"><span>Linked career goals to the role</span><span class="scale">1 → 5</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REFLECTION -->
+<div class="wrap">
+  <span class="sec-label">My Reflection</span>
+  <h2 class="sec-title">What I Think</h2>
+  <div class="reflection">
+    <div class="refl-icon">💡</div>
+    <div>
+      <h3>In My Own Words</h3>
+      <div class="refl-lines">
+        <div class="refl-line"><p>The 93% statistic surprised me — I always focused on what to say, but now I think just as much about how I look and sound when I walk in.</p></div>
+        <div class="refl-line"><p>The 3-question strategy felt practical. It's not about memorising answers — it's about knowing your own story well enough to tell it clearly.</p></div>
+        <div class="refl-line"><p>The STAR method gave me a structure I can actually use. My answers became much more focused once I practised it.</p></div>
+        <div class="refl-line"><p>Having ready-made phrases was more helpful than I expected — one less thing to figure out under pressure.</p></div>
+        <div class="refl-line"><p>The mock interview was the most valuable part. Doing it in front of peers showed me exactly where I need to improve.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="index.html" class="back-btn">← Back to Lectures</a>
+</div>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.lt').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+const cv = document.getElementById('heroCanvas');
+const cx = cv.getContext('2d');
+function rsz() { cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; }
+rsz(); window.addEventListener('resize', rsz);
+const pts = Array.from({length:55}, () => ({
+  x: Math.random() * cv.width, y: Math.random() * cv.height,
+  r: Math.random() * 14 + 3, vx: (Math.random()-.5)*.55, vy: (Math.random()-.5)*.55
+}));
+function drawC() {
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.fillStyle='#040f1f'; cx.fillRect(0,0,cv.width,cv.height);
+  const g = cx.createRadialGradient(cv.width*.72, cv.height*.45, 0, cv.width*.72, cv.height*.45, cv.width*.5);
+  g.addColorStop(0,'rgba(17,84,204,0.22)'); g.addColorStop(1,'rgba(17,84,204,0)');
+  cx.fillStyle=g; cx.fillRect(0,0,cv.width,cv.height);
+  pts.forEach(p => {
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<-30)p.x=cv.width+30; if(p.x>cv.width+30)p.x=-30;
+    if(p.y<-30)p.y=cv.height+30; if(p.y>cv.height+30)p.y=-30;
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle='rgba(77,166,255,0.065)'; cx.fill();
+  });
+  for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<120){ cx.beginPath(); cx.moveTo(pts[i].x,pts[i].y); cx.lineTo(pts[j].x,pts[j].y);
+      cx.strokeStyle='rgba(77,166,255,'+(1-d/120)*.055+')'; cx.lineWidth=.7; cx.stroke(); }
+  }
+  requestAnimationFrame(drawC);
+}
+drawC();
+</script>
+</body>
+</html>

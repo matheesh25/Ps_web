@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Responsibilities & Ethics</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#040f1f; --deep:#071428; --blue:#1154cc;
+  --sky:#4da6ff; --sky2:#8dcfff; --teal:#2dd4a0;
+  --amber:#f5a623; --coral:#ff6b6b; --violet:#b57bff;
+  --green:#4dc864; --white:#ffffff;
+  --muted:rgba(255,255,255,0.50); --cb:rgba(255,255,255,0.055); --cbr:rgba(255,255,255,0.085);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;height:62px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+  background:rgba(4,15,31,0.9);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,0.07);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:3px;color:var(--sky2);}
+nav ul{list-style:none;display:flex;gap:4px;}
+nav a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;font-weight:500;
+  padding:6px 14px;border-radius:50px;transition:.2s;}
+nav a:hover{color:#fff;background:rgba(255,255,255,0.09);}
+nav a.active{color:#fff;background:rgba(255,255,255,0.12);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;overflow:hidden;}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-inner{position:relative;z-index:3;padding:0 72px 64px;}
+.chip{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(181,123,255,0.1);border:1px solid rgba(181,123,255,0.28);
+  color:#d0aaff;font-size:11px;font-weight:500;letter-spacing:2.5px;
+  padding:5px 16px;border-radius:50px;text-transform:uppercase;margin-bottom:20px;}
+.chip-dot{width:6px;height:6px;background:var(--violet);border-radius:50%;animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(38px,5.8vw,76px);
+  font-weight:800;line-height:.92;letter-spacing:-2px;margin-bottom:16px;}
+.hero-title em{font-style:normal;color:var(--violet);}
+.hero-sub{font-size:15px;color:var(--muted);font-weight:300;font-style:italic;
+  max-width:480px;line-height:1.7;margin-bottom:24px;}
+.guest-banner{display:inline-flex;align-items:center;gap:14px;
+  background:rgba(181,123,255,0.08);border:1px solid rgba(181,123,255,0.2);
+  border-radius:14px;padding:12px 20px;margin-bottom:24px;}
+.gb-avatar{width:38px;height:38px;border-radius:50%;background:rgba(181,123,255,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.gb-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;}
+.gb-role{font-size:11.5px;color:rgba(255,255,255,0.48);}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-chip{background:rgba(255,255,255,0.065);border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:9px 16px;}
+.meta-chip span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;}
+.meta-chip strong{font-size:13px;font-weight:500;}
+
+/* LAYOUT */
+.wrap{max-width:1180px;margin:0 auto;width:100%;padding:64px 72px;}
+.divider{height:1px;margin:0 72px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);}
+.sec-label{font-size:10.5px;font-weight:500;letter-spacing:3px;color:var(--violet);
+  text-transform:uppercase;display:block;margin-bottom:8px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1.05;margin-bottom:8px;}
+.sec-sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:580px;margin-bottom:32px;}
+
+/* THREE CORE CONCEPTS */
+.trio-layout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:24px;}
+.trio-card{border-radius:20px;padding:24px 22px;transition:transform .3s;}
+.trio-card:hover{transform:translateY(-3px);}
+.trio-card .tc-icon{font-size:42px;margin-bottom:12px;display:block;}
+.trio-card h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:7px;}
+.trio-card p{font-size:13px;line-height:1.6;opacity:.7;}
+.tc-blue{background:rgba(77,166,255,0.07);border:1px solid rgba(77,166,255,0.18);}
+.tc-teal{background:rgba(45,212,160,0.07);border:1px solid rgba(45,212,160,0.18);}
+.tc-violet{background:rgba(181,123,255,0.07);border:1px solid rgba(181,123,255,0.18);}
+.tc-blue h3{color:var(--sky);}
+.tc-teal h3{color:var(--teal);}
+.tc-violet h3{color:var(--violet);}
+
+/* ATTRIBUTES STRIP */
+.attr-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.attr{background:var(--cb);border:1px solid var(--cbr);border-radius:50px;
+  padding:8px 18px;font-size:12.5px;display:flex;align-items:center;gap:7px;transition:.2s;}
+.attr:hover{border-color:rgba(181,123,255,0.3);background:rgba(181,123,255,0.07);}
+.attr-dot{width:6px;height:6px;border-radius:50%;background:var(--violet);}
+
+/* LIST ITEMS */
+.list-item{display:flex;gap:12px;align-items:flex-start;background:var(--cb);
+  border:1px solid var(--cbr);border-radius:12px;padding:13px 16px;
+  transition:border-color .2s,transform .2s;}
+.list-item:hover{border-color:rgba(77,166,255,0.22);transform:translateX(3px);}
+.li-icon{font-size:20px;flex-shrink:0;}
+.li-text h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;margin-bottom:2px;}
+.li-text p{font-size:12px;color:var(--muted);}
+.content-col{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+
+/* ETHICS */
+.eth-box{background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.15);
+  border-radius:20px;padding:28px 30px;margin-bottom:24px;}
+.eth-box h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:10px;}
+.eth-box p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:16px;}
+.eth-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.ep{background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);
+  color:var(--amber);font-size:12px;font-weight:600;padding:5px 14px;border-radius:50px;}
+
+/* WHY ETHICS */
+.why-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+.wg{background:var(--cb);border:1px solid var(--cbr);border-radius:16px;
+  padding:18px 16px;text-align:center;flex:1;min-width:120px;transition:.2s;}
+.wg:hover{border-color:rgba(245,166,35,0.3);transform:translateY(-2px);}
+.wg-icon{font-size:26px;margin-bottom:8px;}
+.wg h4{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;line-height:1.3;}
+
+/* RESPONSIBILITIES QUAD */
+.resp-quad{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.rq{border-radius:18px;padding:22px 20px;}
+.rq-clients{background:rgba(77,166,255,0.06);border:1px solid rgba(77,166,255,0.2);}
+.rq-employers{background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.2);}
+.rq-colleagues{background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.2);}
+.rq-society{background:rgba(255,107,107,0.06);border:1px solid rgba(255,107,107,0.2);}
+.rq-header{display:flex;align-items:center;gap:10px;margin-bottom:13px;}
+.rq-icon{font-size:24px;}
+.rq h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;}
+.rq-clients h3{color:var(--sky);} .rq-employers h3{color:var(--amber);}
+.rq-colleagues h3{color:var(--teal);} .rq-society h3{color:var(--coral);}
+.rq-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;}
+.rq-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.rq-item p{font-size:12.5px;color:rgba(255,255,255,0.62);line-height:1.5;}
+
+/* BODIES */
+.bodies-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
+.body-card{background:var(--cb);border:1px solid var(--cbr);border-radius:18px;
+  padding:20px 16px;text-align:center;transition:.25s;}
+.body-card:hover{transform:translateY(-3px);}
+.body-abbr{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:5px;}
+.body-full{font-size:11px;color:var(--muted);line-height:1.45;margin-bottom:10px;}
+.body-tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:1px;
+  padding:3px 11px;border-radius:50px;text-transform:uppercase;}
+.cssl .body-abbr{color:var(--sky);} .cssl{border-color:rgba(77,166,255,0.2);}
+.cssl .body-tag{background:rgba(77,166,255,0.12);color:var(--sky);}
+.acm .body-abbr{color:var(--amber);} .acm{border-color:rgba(245,166,35,0.2);}
+.acm .body-tag{background:rgba(245,166,35,0.12);color:var(--amber);}
+.ieee .body-abbr{color:var(--teal);} .ieee{border-color:rgba(45,212,160,0.2);}
+.ieee .body-tag{background:rgba(45,212,160,0.12);color:var(--teal);}
+.bcs .body-abbr{color:var(--violet);} .bcs{border-color:rgba(181,123,255,0.2);}
+.bcs .body-tag{background:rgba(181,123,255,0.12);color:var(--violet);}
+
+/* ACCORDION */
+.codes-wrap{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
+.code-acc{border-radius:16px;overflow:hidden;}
+.code-head{display:flex;align-items:center;gap:14px;padding:15px 20px;cursor:pointer;
+  border:1px solid var(--cbr);background:var(--cb);transition:background .2s;user-select:none;}
+.code-acc.open .code-head{border-radius:16px 16px 0 0;}
+.code-head:hover{background:rgba(255,255,255,0.08);}
+.code-badge{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;
+  padding:5px 12px;border-radius:7px;flex-shrink:0;}
+.code-head h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;flex:1;}
+.code-arrow{color:var(--muted);font-size:16px;transition:transform .3s;}
+.code-acc.open .code-arrow{transform:rotate(90deg);}
+.code-body{display:none;border:1px solid var(--cbr);border-top:none;
+  border-radius:0 0 16px 16px;padding:20px 22px;}
+.code-acc.open .code-body{display:block;}
+.code-items{display:flex;flex-direction:column;gap:7px;}
+.ci{display:flex;gap:10px;align-items:flex-start;}
+.ci::before{content:'›';font-size:14px;flex-shrink:0;padding-top:2px;}
+.ci p{font-size:13px;color:rgba(255,255,255,0.66);line-height:1.55;}
+.acc-cssl .code-head{border-color:rgba(77,166,255,0.18);}
+.acc-cssl.open .code-body{background:rgba(77,166,255,0.03);border-color:rgba(77,166,255,0.18);}
+.acc-cssl .code-badge{background:rgba(77,166,255,0.12);color:var(--sky);}
+.acc-cssl .ci::before{color:var(--sky);}
+.acc-ieee .code-head{border-color:rgba(45,212,160,0.18);}
+.acc-ieee.open .code-body{background:rgba(45,212,160,0.03);border-color:rgba(45,212,160,0.18);}
+.acc-ieee .code-badge{background:rgba(45,212,160,0.12);color:var(--teal);}
+.acc-ieee .ci::before{color:var(--teal);}
+.acc-acm .code-head{border-color:rgba(245,166,35,0.18);}
+.acc-acm.open .code-body{background:rgba(245,166,35,0.03);border-color:rgba(245,166,35,0.18);}
+.acc-acm .code-badge{background:rgba(245,166,35,0.12);color:var(--amber);}
+.acc-acm .ci::before{color:var(--amber);}
+.acc-se .code-head{border-color:rgba(181,123,255,0.18);}
+.acc-se.open .code-body{background:rgba(181,123,255,0.03);border-color:rgba(181,123,255,0.18);}
+.acc-se .code-badge{background:rgba(181,123,255,0.12);color:var(--violet);}
+.acc-se .ci::before{color:var(--violet);}
+
+/* EDM FLOW */
+.edm-flow{display:flex;align-items:center;gap:6px;margin-bottom:28px;overflow-x:auto;padding-bottom:6px;}
+.edm-step{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;
+  padding:18px 14px;text-align:center;min-width:130px;flex:1;transition:.2s;}
+.edm-step:hover{border-color:rgba(181,123,255,0.3);transform:translateY(-2px);}
+.edm-icon{font-size:26px;margin-bottom:7px;}
+.edm-step h4{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;}
+.edm-arrow{font-size:18px;color:rgba(255,255,255,0.18);flex-shrink:0;}
+
+/* DILEMMAS */
+.dilemmas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+.dl{background:rgba(255,107,107,0.05);border:1px solid rgba(255,107,107,0.14);
+  border-radius:16px;padding:18px 18px;display:flex;gap:12px;align-items:flex-start;transition:.2s;}
+.dl:hover{border-color:rgba(255,107,107,0.28);transform:translateY(-2px);}
+.dl-icon{font-size:24px;flex-shrink:0;}
+.dl h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--coral);margin-bottom:4px;}
+.dl p{font-size:12px;color:rgba(255,255,255,0.58);line-height:1.55;}
+
+/* TAKEAWAYS */
+.takeaways{background:rgba(181,123,255,0.05);border:1px solid rgba(181,123,255,0.15);
+  border-radius:20px;padding:28px 30px;margin-bottom:28px;}
+.takeaways h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:16px;}
+.tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tk{display:flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px;padding:14px 16px;}
+.tk-n{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;
+  color:rgba(181,123,255,0.38);flex-shrink:0;line-height:1;margin-top:2px;}
+.tk p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.55;}
+
+/* REFLECTION */
+.reflection{background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.15);
+  border-radius:20px;padding:32px 36px;display:flex;gap:28px;align-items:flex-start;}
+.refl-icon{font-size:40px;flex-shrink:0;padding-top:2px;}
+.reflection h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:12px;}
+.refl-lines{display:flex;flex-direction:column;gap:9px;}
+.refl-line{display:flex;gap:10px;align-items:flex-start;}
+.refl-line::before{content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--teal);flex-shrink:0;margin-top:8px;}
+.refl-line p{font-size:13.5px;color:rgba(255,255,255,0.65);line-height:1.65;}
+
+/* BACK */
+.back-row{padding:24px 72px 48px;max-width:1180px;margin:0 auto;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--cb);
+  border:1px solid var(--cbr);color:var(--sky2);text-decoration:none;font-size:13px;
+  font-weight:500;padding:10px 22px;border-radius:50px;transition:.2s;}
+.back-btn:hover{background:rgba(255,255,255,0.1);transform:translateX(-3px);}
+
+/* OUTCOMES */
+.oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0;}
+.oc{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:12px 14px;}
+.oc-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;
+  color:var(--violet);opacity:.6;width:20px;flex-shrink:0;margin-top:2px;}
+.oc p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.55;}
+
+@media(max-width:900px){
+  nav{padding:0 20px;} nav ul{gap:2px;}
+  .hero-inner,.wrap,.back-row{padding-left:24px;padding-right:24px;}
+  .divider{margin:0 24px;}
+  .trio-layout,.resp-quad,.tk-grid,.oc-grid,.dilemmas,.bodies-row{grid-template-columns:1fr;}
+  .reflection{flex-direction:column;padding:24px 20px;gap:14px;}
+  .edm-flow{flex-wrap:wrap;gap:8px;} .edm-arrow{display:none;}
+  .edm-step{min-width:calc(50% - 6px);flex:unset;}
+  .why-row{gap:8px;} .wg{min-width:calc(50% - 6px);}
+  .bodies-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PORTFOLIO</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#about">About Me</a></li>
+    <li><a href="index.html#module">Module</a></li>
+    <li><a href="index.html#lessons">Lectures</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="chip"><div class="chip-dot"></div>Professional Skills · Visiting Lecture</div>
+    <h1 class="hero-title">Professional<br>Responsibilities<br>&amp; <em>Ethics</em></h1>
+    <p class="hero-sub">What it means to be a computing professional — and why ethical conduct is at the heart of it</p>
+    <div class="guest-banner">
+      <div class="gb-avatar">👨‍🏫</div>
+      <div>
+        <div class="gb-name">Nushkan Nismi</div>
+        <div class="gb-role">Assistant Lecturer · Dept. of IT · SLIIT Malabe</div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-chip"><span>Lecture</span><strong>06</strong></div>
+      <div class="meta-chip"><span>Type</span><strong>Visiting Lecture</strong></div>
+      <div class="meta-chip"><span>Module</span><strong>Personal Skills</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<div class="wrap">
+  <span class="sec-label">By the End of This Lecture</span>
+  <h2 class="sec-title">Learning Outcomes</h2>
+  <div class="oc-grid">
+    <div class="oc"><div class="oc-num">01</div><p>Define profession, professional, and professionalism</p></div>
+    <div class="oc"><div class="oc-num">02</div><p>Explain ethics and code of ethics</p></div>
+    <div class="oc"><div class="oc-num">03</div><p>Identify responsibilities of computing professionals</p></div>
+    <div class="oc"><div class="oc-num">04</div><p>Describe major professional ethical frameworks (CSSL, IEEE, ACM)</p></div>
+    <div class="oc"><div class="oc-num">05</div><p>Understand ethical decision-making in computing contexts</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- THREE CORE CONCEPTS -->
+<div class="wrap">
+  <span class="sec-label">The Foundations</span>
+  <h2 class="sec-title">Three Core Concepts</h2>
+  <p class="sec-sub">These three words are related but mean different things.</p>
+
+  <div class="trio-layout">
+    <div class="trio-card tc-blue">
+      <span class="tc-icon">🏛️</span>
+      <h3>A Profession</h3>
+      <p>A calling requiring specialised knowledge, academic training, and service to society.</p>
+    </div>
+    <div class="trio-card tc-teal">
+      <span class="tc-icon">👤</span>
+      <h3>A Professional</h3>
+      <p>A person who possesses expert knowledge, works to recognised standards, and accepts ethical responsibilities.</p>
+    </div>
+    <div class="trio-card tc-violet">
+      <span class="tc-icon">⚡</span>
+      <h3>Professionalism</h3>
+      <p>The behaviour, attitude and conduct of professionals — commitment to quality and accountability.</p>
+    </div>
+  </div>
+
+  <div class="attr-strip">
+    <div class="attr"><div class="attr-dot"></div>Specialised Knowledge</div>
+    <div class="attr"><div class="attr-dot"></div>Professional Body</div>
+    <div class="attr"><div class="attr-dot"></div>Ethical Standards</div>
+    <div class="attr"><div class="attr-dot"></div>Public Trust</div>
+    <div class="attr"><div class="attr-dot"></div>Service Orientation</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMPUTING PROFESSIONALS & IMPACT -->
+<div class="wrap">
+  <span class="sec-label">Who & Why It Matters</span>
+  <h2 class="sec-title">Computing Professionals & Their Impact</h2>
+  <p class="sec-sub">Computing professionals touch nearly every system modern society depends on.</p>
+
+  <div class="content-col">
+    <div class="list-item"><div class="li-icon">🏥</div><div class="li-text"><h4>Healthcare Systems</h4><p>Patient records, diagnostics, life-critical software</p></div></div>
+    <div class="list-item"><div class="li-icon">🚗</div><div class="li-text"><h4>Transportation</h4><p>Traffic systems, autonomous vehicles, logistics</p></div></div>
+    <div class="list-item"><div class="li-icon">🏦</div><div class="li-text"><h4>Financial Systems</h4><p>Banking, payments, fraud detection, markets</p></div></div>
+    <div class="list-item"><div class="li-icon">🏗️</div><div class="li-text"><h4>Infrastructure</h4><p>Power grids, water systems, smart cities</p></div></div>
+    <div class="list-item"><div class="li-icon">📡</div><div class="li-text"><h4>Communication</h4><p>Internet, telecoms, social platforms, media</p></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ETHICS -->
+<div class="wrap">
+  <span class="sec-label">Core Concept</span>
+  <h2 class="sec-title">What is Ethics?</h2>
+
+  <div class="eth-box">
+    <h3>⚖️ Ethics Defined</h3>
+    <p>A set of beliefs about right and wrong behaviour. In a professional context it guides how you make decisions, treat people, and handle information — especially when no one is watching.</p>
+    <div class="eth-pills">
+      <div class="ep">Honesty</div><div class="ep">Fairness</div><div class="ep">Respect</div>
+      <div class="ep">Integrity</div><div class="ep">Responsibility</div>
+    </div>
+  </div>
+
+  <p style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:12px;">Why Does Ethics Matter?</p>
+  <div class="why-row">
+    <div class="wg"><div class="wg-icon">🧭</div><h4>Guides Decisions</h4></div>
+    <div class="wg"><div class="wg-icon">🛡️</div><h4>Prevents Harm</h4></div>
+    <div class="wg"><div class="wg-icon">🤝</div><h4>Builds Trust</h4></div>
+    <div class="wg"><div class="wg-icon">👥</div><h4>Protects Stakeholders</h4></div>
+    <div class="wg"><div class="wg-icon">🌟</div><h4>Promotes Professionalism</h4></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RESPONSIBILITIES -->
+<div class="wrap">
+  <span class="sec-label">Who You're Responsible To</span>
+  <h2 class="sec-title">Responsibilities of Computing Professionals</h2>
+  <p class="sec-sub">You have responsibilities to four groups — not just your employer.</p>
+
+  <div class="resp-quad">
+    <div class="rq rq-clients">
+      <div class="rq-header"><div class="rq-icon">👤</div><h3>Clients & Users</h3></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--sky)"></div><p>Deliver quality, reliable systems</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--sky)"></div><p>Protect their data and privacy</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--sky)"></div><p>Provide accurate, honest information</p></div>
+    </div>
+    <div class="rq rq-employers">
+      <div class="rq-header"><div class="rq-icon">🏢</div><h3>Employers</h3></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--amber)"></div><p>Perform duties with competence</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--amber)"></div><p>Protect organisational assets and IP</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--amber)"></div><p>Follow company policies and procedures</p></div>
+    </div>
+    <div class="rq rq-colleagues">
+      <div class="rq-header"><div class="rq-icon">🤝</div><h3>Colleagues</h3></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--teal)"></div><p>Respect others' contributions</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--teal)"></div><p>Collaborate effectively as a team</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--teal)"></div><p>Avoid all forms of discrimination</p></div>
+    </div>
+    <div class="rq rq-society">
+      <div class="rq-header"><div class="rq-icon">🌍</div><h3>Society</h3></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--coral)"></div><p>Protect public safety above all else</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--coral)"></div><p>Avoid systems that could cause harm</p></div>
+      <div class="rq-item"><div class="rq-dot" style="background:var(--coral)"></div><p>Promote fairness and inclusion</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROFESSIONAL BODIES -->
+<div class="wrap">
+  <span class="sec-label">Who Sets the Rules</span>
+  <h2 class="sec-title">Professional Bodies</h2>
+  <p class="sec-sub">These organisations establish ethical standards that computing professionals are expected to follow.</p>
+
+  <div class="bodies-row">
+    <div class="body-card cssl"><div class="body-abbr">CSSL</div><div class="body-full">Computer Society of Sri Lanka</div><div class="body-tag">Sri Lanka</div></div>
+    <div class="body-card acm"><div class="body-abbr">ACM</div><div class="body-full">Association for Computing Machinery</div><div class="body-tag">International</div></div>
+    <div class="body-card ieee"><div class="body-abbr">IEEE</div><div class="body-full">IEEE Computer Society</div><div class="body-tag">International</div></div>
+    <div class="body-card bcs"><div class="body-abbr">BCS</div><div class="body-full">British Computer Society</div><div class="body-tag">UK</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CODES OF ETHICS -->
+<div class="wrap">
+  <span class="sec-label">The Codes Explained</span>
+  <h2 class="sec-title">What Each Code Says</h2>
+  <p class="sec-sub">Click each organisation to explore their code of ethics.</p>
+
+  <div class="codes-wrap">
+    <div class="code-acc acc-cssl open">
+      <div class="code-head" onclick="tog(this)">
+        <span class="code-badge">CSSL</span>
+        <h3>Computer Society of Sri Lanka</h3>
+        <span class="code-arrow">›</span>
+      </div>
+      <div class="code-body">
+        <div class="code-items">
+          <div class="ci"><p><strong>Professionalism</strong> — uphold high standards in all professional activities</p></div>
+          <div class="ci"><p><strong>Honesty</strong> — be truthful in all professional interactions</p></div>
+          <div class="ci"><p><strong>Competence</strong> — only take work you are qualified to perform</p></div>
+          <div class="ci"><p><strong>Reject bribery</strong> — refuse all corrupt practices</p></div>
+          <div class="ci"><p><strong>National development</strong> — use your skills to benefit Sri Lanka</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="code-acc acc-ieee">
+      <div class="code-head" onclick="tog(this)">
+        <span class="code-badge">IEEE</span>
+        <h3>IEEE Computer Society</h3>
+        <span class="code-arrow">›</span>
+      </div>
+      <div class="code-body">
+        <div class="code-items">
+          <div class="ci"><p><strong>Safety and welfare first</strong> — prioritise public safety above all other interests</p></div>
+          <div class="ci"><p><strong>Avoid conflicts of interest</strong> — be transparent about competing interests</p></div>
+          <div class="ci"><p><strong>Honesty</strong> — be truthful in claims about technical work</p></div>
+          <div class="ci"><p><strong>Improve technical competence</strong> — keep your skills up to date</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="code-acc acc-acm">
+      <div class="code-head" onclick="tog(this)">
+        <span class="code-badge">ACM</span>
+        <h3>Association for Computing Machinery</h3>
+        <span class="code-arrow">›</span>
+      </div>
+      <div class="code-body">
+        <div class="code-items">
+          <div class="ci"><p><strong>Contribute to society</strong> — use skills to benefit people</p></div>
+          <div class="ci"><p><strong>Avoid harm</strong> — consider the impact of your work on others</p></div>
+          <div class="ci"><p><strong>Respect privacy</strong> — handle personal data with care</p></div>
+          <div class="ci"><p><strong>Honour confidentiality</strong> — protect sensitive information</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="code-acc acc-se">
+      <div class="code-head" onclick="tog(this)">
+        <span class="code-badge">SE Code</span>
+        <h3>ACM Software Engineering Code — 8 Principles</h3>
+        <span class="code-arrow">›</span>
+      </div>
+      <div class="code-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <div class="ci"><p><strong>Public</strong> — act in the public interest</p></div>
+          <div class="ci"><p><strong>Client & Employer</strong> — serve their interests honestly</p></div>
+          <div class="ci"><p><strong>Product</strong> — ensure quality in all work</p></div>
+          <div class="ci"><p><strong>Judgment</strong> — maintain integrity and independence</p></div>
+          <div class="ci"><p><strong>Management</strong> — lead ethically and responsibly</p></div>
+          <div class="ci"><p><strong>Profession</strong> — advance the field's reputation</p></div>
+          <div class="ci"><p><strong>Colleagues</strong> — be fair and supportive</p></div>
+          <div class="ci"><p><strong>Self</strong> — commit to lifelong learning</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ETHICAL DECISION MAKING -->
+<div class="wrap">
+  <span class="sec-label">In Practice</span>
+  <h2 class="sec-title">Ethical Decision Making</h2>
+  <p class="sec-sub">Four key considerations before acting on any ethical question.</p>
+
+  <div class="edm-flow">
+    <div class="edm-step"><div class="edm-icon">👥</div><h4>Who are the Stakeholders?</h4></div>
+    <div class="edm-arrow">→</div>
+    <div class="edm-step"><div class="edm-icon">🔮</div><h4>What are the Consequences?</h4></div>
+    <div class="edm-arrow">→</div>
+    <div class="edm-step"><div class="edm-icon">📜</div><h4>What are my Responsibilities?</h4></div>
+    <div class="edm-arrow">→</div>
+    <div class="edm-step"><div class="edm-icon">🔄</div><h4>What Alternatives Exist?</h4></div>
+  </div>
+
+  <p style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:14px;">Real-World Ethical Dilemmas</p>
+  <div class="dilemmas">
+    <div class="dl"><div class="dl-icon">🚀</div><div><h4>Releasing Untested Software</h4><p>Shipping code without proper testing to meet a deadline — putting users at risk.</p></div></div>
+    <div class="dl"><div class="dl-icon">🔓</div><div><h4>Data Privacy Breaches</h4><p>Mishandling personal data through negligence, poor security, or deliberate misuse.</p></div></div>
+    <div class="dl"><div class="dl-icon">🤖</div><div><h4>Algorithm Bias</h4><p>Unfair outcomes for certain groups due to biased training data or design decisions.</p></div></div>
+    <div class="dl"><div class="dl-icon">©️</div><div><h4>Intellectual Property Misuse</h4><p>Using code, designs or ideas without permission or proper attribution.</p></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- KEY TAKEAWAYS -->
+<div class="wrap">
+  <span class="sec-label">Summary</span>
+  <h2 class="sec-title">Key Takeaways</h2>
+
+  <div class="takeaways">
+    <h3>What This Lecture Covered</h3>
+    <div class="tk-grid">
+      <div class="tk"><div class="tk-n">01</div><p>Ethics is <strong>essential</strong> in computing — not optional, not secondary</p></div>
+      <div class="tk"><div class="tk-n">02</div><p>Computing professionals carry <strong>real social responsibility</strong> for the systems they build</p></div>
+      <div class="tk"><div class="tk-n">03</div><p>Codes of ethics (CSSL, IEEE, ACM) <strong>guide professional behaviour</strong> with clear principles</p></div>
+      <div class="tk"><div class="tk-n">04</div><p>Ethical decisions in computing can have <strong>wide-ranging impacts</strong> on society</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REFLECTION -->
+<div class="wrap">
+  <span class="sec-label">My Reflection</span>
+  <h2 class="sec-title">What I Think</h2>
+
+  <div class="reflection">
+    <div class="refl-icon">💡</div>
+    <div>
+      <h3>In My Own Words</h3>
+      <div class="refl-lines">
+        <div class="refl-line"><p>I found the three-way distinction between profession, professional, and professionalism really clarifying. Before this lecture I used those words interchangeably, but they describe three different things — the field, the person, and their conduct.</p></div>
+        <div class="refl-line"><p>The impact section was eye-opening. Healthcare, transportation, financial systems, and infrastructure — computing professional failures in those areas affect real lives.</p></div>
+        <div class="refl-line"><p>The ACM SE Code's eight-principle structure feels the most complete — especially the "self" principle about lifelong learning. All three codes point in the same direction but through different lenses.</p></div>
+        <div class="refl-line"><p>Algorithm bias stood out to me personally. Even technically correct code can cause harm if the decisions behind it weren't made ethically. Ethics isn't just about intent — it's about outcome too.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="index.html" class="back-btn">← Back to Lectures</a>
+</div>
+
+<script>
+function tog(h){ h.parentElement.classList.toggle('open'); }
+const cv = document.getElementById('heroCanvas');
+const cx = cv.getContext('2d');
+function rsz(){ cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; }
+rsz(); window.addEventListener('resize', rsz);
+const pts = Array.from({length:55}, () => ({
+  x: Math.random()*cv.width, y: Math.random()*cv.height,
+  r: Math.random()*11+2, vx:(Math.random()-.5)*.45, vy:(Math.random()-.5)*.45
+}));
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.fillStyle='#040f1f'; cx.fillRect(0,0,cv.width,cv.height);
+  const g = cx.createRadialGradient(cv.width*.6,cv.height*.4,0,cv.width*.6,cv.height*.4,cv.width*.55);
+  g.addColorStop(0,'rgba(100,50,180,0.18)'); g.addColorStop(1,'rgba(100,50,180,0)');
+  cx.fillStyle=g; cx.fillRect(0,0,cv.width,cv.height);
+  const g2 = cx.createRadialGradient(cv.width*.2,cv.height*.7,0,cv.width*.2,cv.height*.7,cv.width*.28);
+  g2.addColorStop(0,'rgba(17,84,204,0.1)'); g2.addColorStop(1,'rgba(17,84,204,0)');
+  cx.fillStyle=g2; cx.fillRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<-30)p.x=cv.width+30; if(p.x>cv.width+30)p.x=-30;
+    if(p.y<-30)p.y=cv.height+30; if(p.y>cv.height+30)p.y=-30;
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle='rgba(181,123,255,0.055)'; cx.fill();
+  });
+  for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100){
+      cx.beginPath(); cx.moveTo(pts[i].x,pts[i].y); cx.lineTo(pts[j].x,pts[j].y);
+      cx.strokeStyle='rgba(181,123,255,'+(1-d/100)*.045+')'; cx.lineWidth=.6; cx.stroke();
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of Negotiation</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#040f1f; --deep:#071428; --blue:#1154cc;
+    --sky:#4da6ff; --sky2:#8dcfff; --teal:#2dd4a0;
+    --amber:#f5a623; --coral:#ff6b6b; --violet:#b57bff;
+    --green:#4dc864; --white:#ffffff;
+    --muted:rgba(255,255,255,0.50); --cb:rgba(255,255,255,0.055); --cbr:rgba(255,255,255,0.085);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;width:100%;z-index:1000;height:62px;
+    display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+    background:rgba(4,15,31,0.9);backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,0.07);}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:3px;color:var(--sky2);}
+  nav ul{list-style:none;display:flex;gap:4px;}
+  nav a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;font-weight:500;
+    padding:6px 14px;border-radius:50px;transition:.2s;}
+  nav a:hover{color:#fff;background:rgba(255,255,255,0.09);}
+  nav a.active{color:#fff;background:rgba(255,255,255,0.12);}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+    position:relative;overflow:hidden;}
+  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-inner{position:relative;z-index:3;padding:0 72px 64px;}
+  .chip{display:inline-flex;align-items:center;gap:8px;
+    background:rgba(77,166,255,0.1);border:1px solid rgba(77,166,255,0.28);
+    color:#8dcfff;font-size:11px;font-weight:500;letter-spacing:2.5px;
+    padding:5px 16px;border-radius:50px;text-transform:uppercase;margin-bottom:20px;}
+  .chip-dot{width:6px;height:6px;background:var(--sky);border-radius:50%;animation:blink 1.8s infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  .hero-title{font-family:'Syne',sans-serif;font-size:clamp(38px,5.8vw,76px);
+    font-weight:800;line-height:.92;letter-spacing:-2px;margin-bottom:16px;}
+  .hero-title em{font-style:normal;color:var(--amber);}
+  .hero-sub{font-size:15px;color:var(--muted);font-weight:300;font-style:italic;
+    max-width:480px;line-height:1.7;margin-bottom:24px;}
+  .guest-banner{display:inline-flex;align-items:center;gap:14px;
+    background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);
+    border-radius:14px;padding:12px 20px;margin-bottom:24px;}
+  .gb-avatar{width:38px;height:38px;border-radius:50%;background:rgba(245,166,35,0.2);
+    display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .gb-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;}
+  .gb-role{font-size:11.5px;color:rgba(255,255,255,0.48);}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .meta-chip{background:rgba(255,255,255,0.065);border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;padding:9px 16px;}
+  .meta-chip span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;}
+  .meta-chip strong{font-size:13px;font-weight:500;}
+
+  /* LAYOUT */
+  .wrap{max-width:1180px;margin:0 auto;width:100%;padding:64px 72px;}
+  .divider{height:1px;margin:0 72px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);}
+  .sec-label{font-size:10.5px;font-weight:500;letter-spacing:3px;color:var(--amber);
+    text-transform:uppercase;display:block;margin-bottom:8px;}
+  .sec-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1.05;margin-bottom:8px;}
+  .sec-sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:580px;margin-bottom:32px;}
+
+  /* LEARNING OUTCOMES */
+  .oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .oc{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:12px 14px;}
+  .oc-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;
+    color:var(--amber);opacity:.8;width:20px;flex-shrink:0;margin-top:2px;}
+  .oc p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.55;}
+
+  /* INTRO BOX */
+  .intro-box{background:rgba(77,166,255,0.05);border:1px solid rgba(77,166,255,0.15);
+    border-radius:20px;padding:28px 30px;margin-bottom:24px;}
+  .intro-box h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:10px;color:var(--sky);}
+  .intro-box p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:8px;}
+
+  /* PRINCIPLES GRID */
+  .principles-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px;}
+  .principle-card{border-radius:18px;padding:22px 20px;transition:transform .3s;}
+  .principle-card:hover{transform:translateY(-3px);}
+  .pc-icon{font-size:36px;margin-bottom:10px;display:block;}
+  .principle-card h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:6px;}
+  .principle-card p{font-size:12px;line-height:1.55;opacity:.65;}
+  .pc-1{background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.18);}
+  .pc-1 h3{color:var(--amber);}
+  .pc-2{background:rgba(77,166,255,0.06);border:1px solid rgba(77,166,255,0.18);}
+  .pc-2 h3{color:var(--sky);}
+  .pc-3{background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.18);}
+  .pc-3 h3{color:var(--teal);}
+  .pc-4{background:rgba(181,123,255,0.06);border:1px solid rgba(181,123,255,0.18);}
+  .pc-4 h3{color:var(--violet);}
+  .pc-5{background:rgba(255,107,107,0.06);border:1px solid rgba(255,107,107,0.18);}
+  .pc-5 h3{color:var(--coral);}
+  .pc-6{background:rgba(77,200,100,0.06);border:1px solid rgba(77,200,100,0.18);}
+  .pc-6 h3{color:var(--green);}
+
+  /* PROCESS FLOW */
+  .process-flow{display:flex;align-items:stretch;gap:6px;margin-bottom:28px;overflow-x:auto;padding-bottom:6px;}
+  .process-step{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;
+    padding:18px 14px;text-align:center;min-width:130px;flex:1;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .process-step:hover{border-color:rgba(245,166,35,0.3);transform:translateY(-2px);}
+  .ps-icon{font-size:26px;}
+  .process-step h4{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:800;line-height:1.35;}
+  .process-arrow{font-size:18px;color:rgba(255,255,255,0.18);flex-shrink:0;align-self:center;}
+
+  /* BATNA */
+  .batna-box{background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.18);
+    border-radius:20px;padding:28px 30px;margin-bottom:24px;}
+  .batna-box h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:10px;color:var(--amber);}
+  .batna-box p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:14px;}
+  .batna-steps{display:flex;flex-direction:column;gap:8px;}
+  .bs{display:flex;gap:14px;align-items:flex-start;background:rgba(245,166,35,0.05);
+    border:1px solid rgba(245,166,35,0.12);border-radius:12px;padding:12px 16px;}
+  .bs-num{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--amber);
+    flex-shrink:0;width:24px;}
+  .bs p{font-size:13px;color:rgba(255,255,255,0.68);line-height:1.5;}
+
+  /* PREP STEPS */
+  .prep-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+  .prep-step{display:flex;gap:12px;align-items:flex-start;background:var(--cb);border:1px solid var(--cbr);border-radius:12px;padding:13px 16px;}
+  .prep-step.amber{background:rgba(245,166,35,0.07);border:1px solid rgba(245,166,35,0.2);}
+  .prep-step h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;margin-bottom:2px;}
+  .prep-step.amber h4{color:var(--amber);}
+  .prep-step p{font-size:12px;color:var(--muted);}
+  .prep-icon{font-size:20px;flex-shrink:0;}
+
+  /* COMM SECTION */
+  .comm-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .comm-card{background:var(--cb);border:1px solid var(--cbr);border-radius:16px;
+    padding:20px 18px;text-align:center;flex:1;min-width:140px;transition:.25s;}
+  .comm-card:hover{border-color:rgba(45,212,160,0.3);transform:translateY(-3px);}
+  .cc-icon{font-size:28px;margin-bottom:10px;}
+  .comm-card h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;margin-bottom:5px;color:var(--teal);}
+  .comm-card p{font-size:11.5px;color:var(--muted);line-height:1.5;}
+
+  /* STRATEGIES */
+  .strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+  .strat{border-radius:16px;padding:20px 18px;display:flex;gap:14px;align-items:flex-start;transition:.2s;}
+  .strat:hover{transform:translateY(-2px);}
+  .strat-icon{font-size:26px;flex-shrink:0;}
+  .strat h4{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:800;margin-bottom:5px;}
+  .strat p{font-size:12px;color:rgba(255,255,255,0.58);line-height:1.55;}
+  .s1{background:rgba(77,166,255,0.05);border:1px solid rgba(77,166,255,0.18);}
+  .s1 h4{color:var(--sky);}
+  .s2{background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.18);}
+  .s2 h4{color:var(--amber);}
+  .s3{background:rgba(45,212,160,0.05);border:1px solid rgba(45,212,160,0.18);}
+  .s3 h4{color:var(--teal);}
+  .s4{background:rgba(181,123,255,0.05);border:1px solid rgba(181,123,255,0.18);}
+  .s4 h4{color:var(--violet);}
+
+  /* MISTAKES */
+  .mistakes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+  .mistake{background:rgba(255,107,107,0.05);border:1px solid rgba(255,107,107,0.14);
+    border-radius:16px;padding:18px 18px;display:flex;gap:12px;align-items:flex-start;transition:.2s;}
+  .mistake:hover{border-color:rgba(255,107,107,0.28);transform:translateY(-2px);}
+  .mk-icon{font-size:22px;flex-shrink:0;}
+  .mistake h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--coral);margin-bottom:4px;}
+  .mistake p{font-size:12px;color:rgba(255,255,255,0.58);line-height:1.55;}
+
+  /* CLOSING */
+  .closing-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+  .cs{display:flex;gap:14px;align-items:flex-start;background:var(--cb);
+    border:1px solid var(--cbr);border-radius:12px;padding:13px 16px;transition:.2s;}
+  .cs:hover{border-color:rgba(77,166,255,0.22);transform:translateX(3px);}
+  .cs-icon{font-size:20px;flex-shrink:0;}
+  .cs h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;margin-bottom:2px;color:var(--sky);}
+  .cs p{font-size:12px;color:var(--muted);}
+
+  /* ROLE PLAY ACTIVITY */
+  .activity-box{background:rgba(45,212,160,0.05);border:1px solid rgba(45,212,160,0.15);
+    border-radius:20px;padding:28px 30px;margin-bottom:24px;}
+  .activity-box h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:14px;color:var(--teal);}
+  .activity-req{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+  .ar{display:flex;gap:12px;align-items:flex-start;}
+  .ar::before{content:'›';font-size:14px;flex-shrink:0;padding-top:2px;color:var(--teal);}
+  .ar p{font-size:13px;color:rgba(255,255,255,0.68);line-height:1.55;}
+  .debrief-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px;}
+  .db{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;padding:14px 16px;text-align:center;}
+  .db-icon{font-size:22px;margin-bottom:8px;}
+  .db h4{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--teal);margin-bottom:4px;}
+  .db p{font-size:11.5px;color:var(--muted);line-height:1.45;}
+
+  /* TAKEAWAYS */
+  .takeaways{background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.15);
+    border-radius:20px;padding:28px 30px;margin-bottom:28px;}
+  .takeaways h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:16px;}
+  .tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tk{display:flex;gap:12px;align-items:flex-start;
+    background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+    border-radius:12px;padding:14px 16px;}
+  .tk-n{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;
+    color:rgba(245,166,35,0.38);flex-shrink:0;line-height:1;margin-top:2px;}
+  .tk p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.55;}
+
+  /* REFLECTION */
+  .reflection{background:rgba(77,166,255,0.06);border:1px solid rgba(77,166,255,0.15);
+    border-radius:20px;padding:32px 36px;display:flex;gap:28px;align-items:flex-start;}
+  .refl-icon{font-size:40px;flex-shrink:0;padding-top:2px;}
+  .reflection h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:12px;}
+  .refl-lines{display:flex;flex-direction:column;gap:9px;}
+  .refl-line{display:flex;gap:10px;align-items:flex-start;}
+  .refl-line::before{content:'';width:5px;height:5px;border-radius:50%;
+    background:var(--sky);flex-shrink:0;margin-top:8px;}
+  .refl-line p{font-size:13.5px;color:rgba(255,255,255,0.65);line-height:1.65;}
+
+  /* BACK */
+  .back-row{padding:24px 72px 48px;max-width:1180px;margin:0 auto;}
+  .back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--cb);
+    border:1px solid var(--cbr);color:var(--sky2);text-decoration:none;font-size:13px;
+    font-weight:500;padding:10px 22px;border-radius:50px;transition:.2s;}
+  .back-btn:hover{background:rgba(255,255,255,0.1);transform:translateX(-3px);}
+
+  /* QUOTE */
+  .quote-banner{background:rgba(245,166,35,0.04);border-left:3px solid var(--amber);
+    border-radius:0 14px 14px 0;padding:18px 24px;margin-bottom:28px;}
+  .quote-banner p{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;
+    color:rgba(255,255,255,0.85);line-height:1.5;font-style:italic;}
+  .quote-banner span{display:block;font-size:11px;color:var(--amber);letter-spacing:2px;
+    text-transform:uppercase;margin-top:8px;font-style:normal;font-weight:500;}
+
+  @media(max-width:900px){
+    nav{padding:0 20px;} nav ul{gap:2px;}
+    .hero-inner,.wrap,.back-row{padding-left:24px;padding-right:24px;}
+    .divider{margin:0 24px;}
+    .principles-grid,.strat-grid,.mistakes,.tk-grid,.oc-grid,.debrief-row{grid-template-columns:1fr;}
+    .reflection{flex-direction:column;padding:24px 20px;gap:14px;}
+    .process-flow{flex-wrap:wrap;gap:8px;} .process-arrow{display:none;}
+    .process-step{min-width:calc(50% - 6px);flex:unset;}
+    .comm-row{gap:8px;} .comm-card{min-width:calc(50% - 6px);}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PORTFOLIO</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#about">About Me</a></li>
+    <li><a href="index.html#module">Module</a></li>
+    <li><a href="index.html#lessons">Lectures</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="chip"><div class="chip-dot"></div>Professional Skills · Guest Lecture</div>
+    <h1 class="hero-title">The Art of<br><em>Negotiation</em></h1>
+    <p class="hero-sub">A structured look at how professionals reach mutually beneficial agreements — and why preparation, communication, and strategy make all the difference</p>
+    <div class="guest-banner">
+      <div class="gb-avatar">👩‍💼</div>
+      <div>
+        <div class="gb-name">S. Maneesha Aishcharya</div>
+        <div class="gb-role">MBA (PIM – USJ) · B.Sc. Business Administration (First Class) · Chartered Accountant (ICASL)</div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-chip"><span>Lecture</span><strong>07</strong></div>
+      <div class="meta-chip"><span>Type</span><strong>Visiting Lecture</strong></div>
+      <div class="meta-chip"><span>Module</span><strong>Personal Skills</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<div class="wrap">
+  <span class="sec-label">Lecture Overview</span>
+  <h2 class="sec-title">What This Lecture Covers</h2>
+  <div class="oc-grid">
+    <div class="oc"><div class="oc-num">01</div><p>Understand what negotiation is and why it matters in professional settings</p></div>
+    <div class="oc"><div class="oc-num">02</div><p>Learn the seven key principles of effective negotiation</p></div>
+    <div class="oc"><div class="oc-num">03</div><p>Master the concept of BATNA and how to identify and use it</p></div>
+    <div class="oc"><div class="oc-num">04</div><p>Develop communication skills: listening, questioning, and empathy</p></div>
+    <div class="oc"><div class="oc-num">05</div><p>Recognise common negotiation mistakes and how to avoid them</p></div>
+    <div class="oc"><div class="oc-num">06</div><p>Apply negotiation skills in a real-world role play scenario</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INTRODUCTION -->
+<div class="wrap">
+  <span class="sec-label">The Foundation</span>
+  <h2 class="sec-title">Introduction to Negotiation</h2>
+
+  <div class="intro-box">
+    <h3>🤝 What is Negotiation?</h3>
+    <p>A structured process through which two or more parties attempt to reach a mutually acceptable agreement. It involves the exchange of offers, counter-offers, and commitments to resolve differences.</p>
+    <p>Effective negotiation aims to achieve outcomes that satisfy both business objectives <em>and</em> long-term relationships.</p>
+  </div>
+
+  <div class="quote-banner">
+    <p>"Preparation is key — before entering any negotiation, know your goals, understand your counterpart, and research potential solutions."</p>
+    <span>Core Principle · S. Maneesha Aishcharya</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- KEY PRINCIPLES -->
+<div class="wrap">
+  <span class="sec-label">The Rules of the Game</span>
+  <h2 class="sec-title">Key Negotiation Principles</h2>
+  <p class="sec-sub">Seven core principles that guide every successful negotiation.</p>
+
+  <div class="principles-grid">
+    <div class="principle-card pc-1">
+      <span class="pc-icon">👥</span>
+      <h3>People Before Problems</h3>
+      <p>Separate the people from the issue. Build the relationship even while you negotiate the deal.</p>
+    </div>
+    <div class="principle-card pc-2">
+      <span class="pc-icon">🔍</span>
+      <h3>Trust and Verify</h3>
+      <p>Extend good faith but back it up with verification. Trust is built through consistent, transparent action.</p>
+    </div>
+    <div class="principle-card pc-3">
+      <span class="pc-icon">🎯</span>
+      <h3>Focus on Interests</h3>
+      <p>Dig beneath stated positions to find the underlying interests that truly drive each party's goals.</p>
+    </div>
+    <div class="principle-card pc-4">
+      <span class="pc-icon">💡</span>
+      <h3>Invest in Options</h3>
+      <p>Generate multiple creative options before committing. More options means more paths to agreement.</p>
+    </div>
+    <div class="principle-card pc-5">
+      <span class="pc-icon">⚖️</span>
+      <h3>Divide with Reason</h3>
+      <p>Use objective, fair criteria to divide value. Rational standards reduce conflict and improve buy-in.</p>
+    </div>
+    <div class="principle-card pc-6">
+      <span class="pc-icon">🧠</span>
+      <h3>Mind Power</h3>
+      <p>Understand cognitive biases — both yours and theirs — and use psychological insight strategically.</p>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px 24px;display:flex;gap:14px;align-items:center;">
+    <span style="font-size:30px;">🔄</span>
+    <div>
+      <h4 style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;margin-bottom:4px;">Co-own the Process</h4>
+      <p style="font-size:13px;color:var(--muted);line-height:1.5;">Both parties should have ownership of how the negotiation unfolds — a jointly designed process creates fairer, more durable outcomes.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- NEGOTIATION PROCESS -->
+<div class="wrap">
+  <span class="sec-label">Step by Step</span>
+  <h2 class="sec-title">Negotiation Process</h2>
+  <p class="sec-sub">How a structured negotiation unfolds from start to finish.</p>
+
+  <div class="process-flow">
+    <div class="process-step"><div class="ps-icon">🧭</div><h4>Preparation & Planning</h4></div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><div class="ps-icon">🤝</div><h4>Opening & Relationship Building</h4></div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><div class="ps-icon">💬</div><h4>Exchange of Information</h4></div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><div class="ps-icon">⚡</div><h4>Bargaining & Concessions</h4></div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><div class="ps-icon">✅</div><h4>Closing & Agreement</h4></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PREPARATION & BATNA -->
+<div class="wrap">
+  <span class="sec-label">Before You Sit Down</span>
+  <h2 class="sec-title">Preparing for a Negotiation</h2>
+  <p class="sec-sub">Strong negotiations begin before you enter the room.</p>
+
+  <div class="prep-steps">
+    <div class="prep-step">
+      <span class="prep-icon">🤝</span>
+      <div><h4>Build a Relationship</h4><p>Establish rapport and trust before diving into positions</p></div>
+    </div>
+    <div class="prep-step">
+      <span class="prep-icon">🎯</span>
+      <div><h4>Set Clear Goals</h4><p>Know what you want, what you'll accept, and what you won't</p></div>
+    </div>
+    <div class="prep-step amber">
+      <span class="prep-icon">⚓</span>
+      <div><h4>Know Your BATNA</h4><p>Your best alternative — the strategic anchor of every negotiation</p></div>
+    </div>
+    <div class="prep-step">
+      <span class="prep-icon">♟️</span>
+      <div><h4>Strategize</h4><p>Plan your approach, anticipate their moves, set your opening position</p></div>
+    </div>
+    <div class="prep-step">
+      <span class="prep-icon">🎲</span>
+      <div><h4>Be Ready to Improvise</h4><p>Plans change — stay flexible and responsive to what emerges</p></div>
+    </div>
+  </div>
+
+  <div class="batna-box">
+    <h3>⚓ Understanding BATNA</h3>
+    <p>BATNA — Best Alternative to a Negotiated Agreement — represents your fallback option if negotiations fail. It is not an escape plan; it is a strategic anchor. A strong BATNA increases bargaining power and confidence during the entire process.</p>
+    <div class="batna-steps">
+      <div class="bs"><div class="bs-num">1</div><p><strong>List All Possible Alternatives</strong> — brainstorm every option available to you if this deal does not happen</p></div>
+      <div class="bs"><div class="bs-num">2</div><p><strong>Evaluate Which Alternative Is Most Effective</strong> — assess value, feasibility, and risk of each alternative</p></div>
+      <div class="bs"><div class="bs-num">3</div><p><strong>Convert BATNA Into a Walk-Away Threshold</strong> — set the minimum acceptable outcome before you walk</p></div>
+      <div class="bs"><div class="bs-num">4</div><p><strong>Reassess Before and During Negotiation</strong> — new information may change what your best alternative actually is</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMMUNICATION -->
+<div class="wrap">
+  <span class="sec-label">At the Table</span>
+  <h2 class="sec-title">Communication in Negotiation</h2>
+  <p class="sec-sub">What you say matters less than how well you listen, question, and connect.</p>
+
+  <div class="comm-row">
+    <div class="comm-card">
+      <div class="cc-icon">👂</div>
+      <h4>Active Listening</h4>
+      <p>Absorb what the other party says — not just their words but their intent, hesitations, and priorities</p>
+    </div>
+    <div class="comm-card">
+      <div class="cc-icon">❓</div>
+      <h4>Effective Questioning</h4>
+      <p>Open questions reveal interests. Closed questions confirm facts. Both have a place at the table</p>
+    </div>
+    <div class="comm-card">
+      <div class="cc-icon">🌉</div>
+      <h4>Building Rapport</h4>
+      <p>People make deals with people they like and trust. Small signals of warmth unlock big agreements</p>
+    </div>
+    <div class="comm-card">
+      <div class="cc-icon">🏆</div>
+      <h4>Win-Win Solutions</h4>
+      <p>The best outcomes expand the pie rather than just divide it — look for trades that benefit both sides</p>
+    </div>
+    <div class="comm-card">
+      <div class="cc-icon">💛</div>
+      <h4>Strategic Empathy</h4>
+      <p>Understanding the other party's perspective doesn't mean agreeing — it means negotiating smarter</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STRATEGIES & TACTICS -->
+<div class="wrap">
+  <span class="sec-label">How to Win</span>
+  <h2 class="sec-title">Negotiation Strategies & Tactics</h2>
+  <p class="sec-sub">Different situations call for different approaches — understanding when to use each is the real skill.</p>
+
+  <div class="strat-grid">
+    <div class="strat s1">
+      <div class="strat-icon">🤝</div>
+      <div><h4>Collaborative (Win-Win)</h4><p>Both parties work together to create the maximum value. Best for long-term relationships where trust exists.</p></div>
+    </div>
+    <div class="strat s2">
+      <div class="strat-icon">⚔️</div>
+      <div><h4>Competitive (Win-Lose)</h4><p>One party maximises their gain. Useful in one-time transactions but can damage future relationships.</p></div>
+    </div>
+    <div class="strat s3">
+      <div class="strat-icon">🔄</div>
+      <div><h4>Compromise</h4><p>Both parties give something up to reach agreement. Fast but may leave value on the table.</p></div>
+    </div>
+    <div class="strat s4">
+      <div class="strat-icon">🛑</div>
+      <div><h4>Avoiding</h4><p>Deliberately postponing or sidestepping the negotiation. Useful when the timing is wrong or stakes are low.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMMON MISTAKES -->
+<div class="wrap">
+  <span class="sec-label">What Goes Wrong</span>
+  <h2 class="sec-title">Common Negotiation Mistakes</h2>
+  <p class="sec-sub">Awareness of these pitfalls is the first step to avoiding them.</p>
+
+  <div class="mistakes">
+    <div class="mistake"><div class="mk-icon">📭</div><div><h4>Lack of Preparation</h4><p>Entering without clear goals, research, or a BATNA leaves you reactive rather than strategic.</p></div></div>
+    <div class="mistake"><div class="mk-icon">⚓</div><div><h4>Ignoring BATNA</h4><p>Not knowing your walk-away point means you can be pushed past your own limits without realising it.</p></div></div>
+    <div class="mistake"><div class="mk-icon">😤</div><div><h4>Emotional Reactions</h4><p>Letting frustration, excitement, or ego drive decisions instead of clear-headed analysis.</p></div></div>
+    <div class="mistake"><div class="mk-icon">🧠</div><div><h4>Cognitive Biases</h4><p>Anchoring, loss aversion, and confirmation bias distort your perception of what a fair deal looks like.</p></div></div>
+    <div class="mistake"><div class="mk-icon">🔇</div><div><h4>Poor Communication</h4><p>Talking more than listening, asking closed questions, and failing to read non-verbal signals.</p></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CLOSING -->
+<div class="wrap">
+  <span class="sec-label">The Finish Line</span>
+  <h2 class="sec-title">Closing the Deal</h2>
+  <p class="sec-sub">Reaching agreement requires deliberate moves — a deal that almost closes can still fall apart.</p>
+
+  <div class="closing-steps">
+    <div class="cs"><div class="cs-icon">📋</div><div><h4>Negotiate the Process</h4><p>Agree on how you'll close before you try to close — structure reduces friction</p></div></div>
+    <div class="cs"><div class="cs-icon">📅</div><div><h4>Set Benchmarks & Deadlines</h4><p>Real or soft deadlines create momentum and prevent endless back-and-forth</p></div></div>
+    <div class="cs"><div class="cs-icon">🚪</div><div><h4>Try a Shut-Down Move</h4><p>Signal that you're at your limit — this can prompt the other party to commit</p></div></div>
+    <div class="cs"><div class="cs-icon">☕</div><div><h4>Take a Break</h4><p>A pause resets emotions, allows reflection, and often unlocks new thinking</p></div></div>
+    <div class="cs"><div class="cs-icon">🤝</div><div><h4>Bring in a Trusted Third Party</h4><p>A mediator can break deadlocks without either party losing face</p></div></div>
+    <div class="cs"><div class="cs-icon">🔄</div><div><h4>Change the Line-Up</h4><p>New voices can shift the dynamics when the current negotiators are stuck</p></div></div>
+    <div class="cs"><div class="cs-icon">📜</div><div><h4>Set Up a Contingent Contract</h4><p>If you can't agree now, agree on what happens if future conditions are met</p></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- GROUP ACTIVITY -->
+<div class="wrap">
+  <span class="sec-label">In-Class Activity</span>
+  <h2 class="sec-title">Group Role Play Activity</h2>
+
+  <div class="activity-box">
+    <h3>🎭 Negotiation Role Play</h3>
+    <p style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:14px;">Each group plans and performs a short role play demonstrating a real negotiation scenario. Required concepts to apply:</p>
+    <div class="activity-req">
+      <div class="ar"><p>Identify and use <strong>BATNA</strong> as a strategic anchor throughout the scenario</p></div>
+      <div class="ar"><p>Focus on <strong>interests rather than positions</strong> — what does each party actually need?</p></div>
+      <div class="ar"><p>Apply effective <strong>communication techniques</strong>: active listening, questioning, and empathy</p></div>
+      <div class="ar"><p>Use appropriate <strong>negotiation strategies and tactics</strong> from the lecture</p></div>
+    </div>
+    <p style="font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Post Role Play Debrief</p>
+    <div class="debrief-row">
+      <div class="db"><div class="db-icon">♟️</div><h4>Strategy Used</h4><p>Which approach did your group take and why?</p></div>
+      <div class="db"><div class="db-icon">✅</div><h4>What Worked Well</h4><p>Which techniques made a noticeable difference?</p></div>
+      <div class="db"><div class="db-icon">🔧</div><h4>Challenges Faced</h4><p>Where did things get difficult and how did you adapt?</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- KEY TAKEAWAYS -->
+<div class="wrap">
+  <span class="sec-label">Summary</span>
+  <h2 class="sec-title">Key Takeaways</h2>
+
+  <div class="takeaways">
+    <h3>What This Lecture Covered</h3>
+    <div class="tk-grid">
+      <div class="tk"><div class="tk-n">01</div><p>Negotiation is a <strong>structured, learnable skill</strong> — not a personality trait you either have or don't</p></div>
+      <div class="tk"><div class="tk-n">02</div><p><strong>BATNA</strong> is the most powerful tool in your preparation — know it before you enter the room</p></div>
+      <div class="tk"><div class="tk-n">03</div><p><strong>Communication</strong> — especially listening and empathy — matters more than clever tactics</p></div>
+      <div class="tk"><div class="tk-n">04</div><p>Most failures come from <strong>poor preparation</strong>, emotional reactions, and ignoring the other party's interests</p></div>
+    </div>
+  </div>
+
+  <div class="quote-banner">
+    <p>"Mastering the art of negotiation takes practice, but the rewards are worth it."</p>
+    <span>Conclusion · S. Maneesha Aishcharya</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REFLECTION -->
+<div class="wrap">
+  <span class="sec-label">My Reflection</span>
+  <h2 class="sec-title">What I Think</h2>
+
+  <div class="reflection">
+    <div class="refl-icon">💡</div>
+    <div>
+      <h3>In My Own Words</h3>
+      <div class="refl-lines">
+        <div class="refl-line"><p>Before this lecture I thought negotiation was mostly about being persuasive or assertive — a personality-driven skill. What struck me was how much of it is actually about preparation and structure. BATNA in particular reframed how I think about any situation where agreement matters.</p></div>
+        <div class="refl-line"><p>The "People Before Problems" principle resonated with me the most. It's easy to make a negotiation adversarial when the real challenge is separating the relationship from the issue on the table. That distinction feels applicable far beyond business settings.</p></div>
+        <div class="refl-line"><p>The common mistakes section was uncomfortable in a useful way — I recognised several of them, particularly letting emotional reactions override rational analysis. Knowing the bias exists is a first step toward catching it.</p></div>
+        <div class="refl-line"><p>The role play activity made the theory feel real. Applying active listening and interest-based thinking in a live scenario — even a simulated one — showed how quickly preparation breaks down under pressure, and why practice matters so much.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="index.html" class="back-btn">← Back to Lectures</a>
+</div>
+
+<script>
+  const cv = document.getElementById('heroCanvas');
+  const cx = cv.getContext('2d');
+  function rsz(){ cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; }
+  rsz(); window.addEventListener('resize', rsz);
+  const pts = Array.from({length:55}, () => ({
+    x: Math.random()*cv.width, y: Math.random()*cv.height,
+    r: Math.random()*11+2, vx:(Math.random()-.5)*.45, vy:(Math.random()-.5)*.45
+  }));
+  function draw(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.fillStyle='#040f1f'; cx.fillRect(0,0,cv.width,cv.height);
+    const g = cx.createRadialGradient(cv.width*.6,cv.height*.4,0,cv.width*.6,cv.height*.4,cv.width*.55);
+    g.addColorStop(0,'rgba(180,120,20,0.14)'); g.addColorStop(1,'rgba(180,120,20,0)');
+    cx.fillStyle=g; cx.fillRect(0,0,cv.width,cv.height);
+    const g2 = cx.createRadialGradient(cv.width*.2,cv.height*.7,0,cv.width*.2,cv.height*.7,cv.width*.28);
+    g2.addColorStop(0,'rgba(17,84,204,0.1)'); g2.addColorStop(1,'rgba(17,84,204,0)');
+    cx.fillStyle=g2; cx.fillRect(0,0,cv.width,cv.height);
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-30)p.x=cv.width+30; if(p.x>cv.width+30)p.x=-30;
+      if(p.y<-30)p.y=cv.height+30; if(p.y>cv.height+30)p.y=-30;
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      cx.fillStyle='rgba(245,166,35,0.045)'; cx.fill();
+    });
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<100){
+        cx.beginPath(); cx.moveTo(pts[i].x,pts[i].y); cx.lineTo(pts[j].x,pts[j].y);
+        cx.strokeStyle='rgba(245,166,35,'+(1-d/100)*.04+')'; cx.lineWidth=.6; cx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>

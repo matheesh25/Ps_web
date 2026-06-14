@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 1 – Emotional Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+--navy:    #040f1f;
+--navy2:   #071428;
+--blue:    #1154cc;
+--sky:     #4da6ff;
+--sky2:    #8dcfff;
+--ice:     #d6edff;
+--teal:    #2dd4a0;
+--teal2:   #91f0d0;
+--white:   #ffffff;
+--muted:   rgba(255,255,255,0.52);
+--card-bg: rgba(255,255,255,0.052);
+--card-br: rgba(255,255,255,0.085);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+background: var(--navy);
+color: var(--white);
+font-family: 'DM Sans', sans-serif;
+overflow-x: hidden;
+}
+nav {
+position: fixed; top:0; left:0; width:100%; z-index:1000;
+height: 66px;
+display: flex; align-items: center; justify-content: space-between;
+padding: 0 56px;
+background: rgba(4,15,31,0.82);
+backdrop-filter: blur(18px);
+border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.logo {
+font-family:'Syne',sans-serif; font-weight:800; font-size:17px;
+letter-spacing:3px; color:var(--sky2);
+}
+nav ul { list-style:none; display:flex; gap:6px; }
+nav a {
+color: rgba(255,255,255,0.6); text-decoration:none;
+font-size:13.5px; font-weight:500; padding:7px 15px;
+border-radius:50px; transition:.25s; letter-spacing:.3px;
+}
+nav a:hover { color:#fff; background:rgba(255,255,255,0.09); }
+.hero {
+position: relative;
+min-height: 100vh;
+display: flex; flex-direction: column;
+justify-content: flex-end;
+overflow: hidden;
+padding: 0;
+}
+#heroCanvas {
+position: absolute; inset:0;
+width:100%; height:100%;
+}
+.hero-inner {
+position: relative; z-index:3;
+padding: 0 80px 70px;
+}
+.hero-chip {
+display: inline-flex; align-items: center; gap:8px;
+background: rgba(45,212,160,0.12);
+border: 1px solid rgba(45,212,160,0.3);
+color: var(--teal2);
+font-size:11px; font-weight:500; letter-spacing:2.5px;
+padding: 5px 16px; border-radius:50px;
+text-transform:uppercase; margin-bottom:20px;
+}
+.hero-chip span {
+width:6px; height:6px;
+background:var(--teal); border-radius:50%;
+animation: pulse 1.8s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
+.hero-lec-num {
+font-family:'Syne',sans-serif;
+font-size: clamp(90px,14vw,180px);
+font-weight:800;
+line-height:.85;
+color:rgba(255,255,255,0.06);
+position:absolute;
+right:80px; bottom:100px;
+letter-spacing:-8px;
+user-select:none;
+z-index:2;
+}
+.hero-title {
+font-family:'Syne',sans-serif;
+font-size: clamp(48px,7vw,90px);
+font-weight:800;
+line-height:.95;
+letter-spacing:-2px;
+margin-bottom:16px;
+}
+.hero-title em { font-style:normal; color: var(--sky); }
+.hero-sub {
+font-size:18px;
+color:var(--muted);
+font-weight:300;
+font-style:italic;
+max-width:540px;
+line-height:1.7;
+margin-bottom:36px;
+}
+.hero-meta { display:flex; gap:20px; flex-wrap:wrap; }
+.meta-chip {
+display:flex; flex-direction:column; gap:2px;
+background:rgba(255,255,255,0.065);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:16px;
+padding:12px 22px;
+}
+.meta-chip span { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+.meta-chip strong { font-size:15px; font-weight:500; color:var(--white); }
+.sec {
+padding: 100px 80px;
+max-width: 1300px;
+margin: 0 auto;
+width:100%;
+}
+.sec-head { margin-bottom: 60px; }
+.eyebrow {
+font-size:11px; font-weight:500; letter-spacing:3px;
+color:var(--sky); text-transform:uppercase; margin-bottom:14px;
+display:block;
+}
+.sec-head h2 {
+font-family:'Syne',sans-serif;
+font-size:46px; font-weight:800; line-height:1;
+}
+.sec-head p {
+margin-top:14px;
+color:var(--muted); font-size:16px; line-height:1.8;
+max-width:600px;
+}
+.note-block {
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:28px;
+margin-bottom:28px;
+}
+.note-card {
+background: var(--card-bg);
+border:1px solid var(--card-br);
+border-radius:28px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+}
+.note-card-img-wrap {
+overflow:hidden;
+border-bottom:1px solid var(--card-br);
+height:240px;
+}
+.note-card-img-wrap img {
+width:100%; height:100%;
+object-fit:cover;
+transition: transform .5s;
+display:block;
+}
+.note-card:hover .note-card-img-wrap img { transform:scale(1.04); }
+.note-card-body {
+padding:28px 30px 32px;
+flex:1;
+}
+.note-num {
+font-family:'Syne',sans-serif;
+font-size:11px; font-weight:700; letter-spacing:2px;
+color:var(--sky); text-transform:uppercase;
+margin-bottom:10px; display:block;
+}
+.note-card-body h3 {
+font-family:'Syne',sans-serif;
+font-size:22px; font-weight:700;
+line-height:1.2; margin-bottom:14px;
+}
+.note-card-body p {
+font-size:15px; color:rgba(255,255,255,0.68);
+line-height:1.85;
+}
+.note-caption {
+font-size:11px; color:var(--muted);
+padding:10px 30px;
+border-top:1px solid var(--card-br);
+letter-spacing:.5px;
+}
+.note-wide { display:flex; flex-direction:row; gap:0; }
+.note-wide .note-img-side {
+width:42%; flex-shrink:0; overflow:hidden;
+border-right:1px solid var(--card-br);
+border-radius:28px 0 0 28px;
+}
+.note-wide .note-img-side img {
+width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block;
+}
+.note-wide:hover .note-img-side img { transform:scale(1.04); }
+.note-wide .note-card-body { padding:36px 40px; }
+.note-wide.rev .note-img-side {
+order:2; border-right:none;
+border-left:1px solid var(--card-br);
+border-radius:0 28px 28px 0;
+}
+.note-wide.rev .note-card-body { order:1; }
+.pillars-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+margin-bottom:28px;
+}
+.pillar-card {
+background:var(--card-bg);
+border:1px solid var(--card-br);
+border-radius:24px;
+overflow:hidden;
+transition:transform .3s, box-shadow .3s;
+}
+.pillar-card:hover {
+transform:translateY(-6px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+.pillar-img-wrap {
+overflow:hidden;
+border-bottom:1px solid var(--card-br);
+height:180px;
+}
+.pillar-img-wrap img {
+width:100%; height:100%;
+object-fit:cover;
+transition: transform .5s;
+display:block;
+}
+.pillar-card:hover .pillar-img-wrap img { transform:scale(1.05); }
+.pillar-body { padding:26px 26px 28px; }
+.pillar-icon {
+width:48px; height:48px;
+border-radius:14px;
+background:rgba(77,166,255,0.12);
+border:1px solid rgba(77,166,255,0.2);
+display:flex; align-items:center; justify-content:center;
+font-size:22px;
+margin-bottom:18px;
+}
+.pillar-body h4 {
+font-family:'Syne',sans-serif;
+font-size:19px; font-weight:700;
+margin-bottom:12px;
+}
+.pillar-body p {
+font-size:14px; color:rgba(255,255,255,0.62);
+line-height:1.8;
+}
+.takeaways-card {
+background: linear-gradient(135deg, rgba(17,84,204,0.18), rgba(45,212,160,0.08));
+border:1px solid rgba(77,166,255,0.2);
+border-radius:28px;
+display:flex; gap:0;
+overflow:hidden;
+margin-bottom:28px;
+}
+.takeaways-img { width:38%; flex-shrink:0; overflow:hidden; }
+.takeaways-img img {
+width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block;
+}
+.takeaways-card:hover .takeaways-img img { transform:scale(1.04); }
+.takeaways-body { padding:44px 46px; flex:1; }
+.takeaways-body h3 {
+font-family:'Syne',sans-serif;
+font-size:28px; font-weight:800;
+margin-bottom:28px;
+}
+.takeaways-body ul {
+list-style:none;
+display:flex; flex-direction:column; gap:14px;
+}
+.takeaways-body li {
+display:flex; align-items:flex-start; gap:14px;
+font-size:15px; color:rgba(255,255,255,0.75);
+line-height:1.7;
+}
+.li-dot {
+width:8px; height:8px;
+border-radius:50%;
+background:var(--sky);
+margin-top:8px;
+flex-shrink:0;
+}
+.reflection-band {
+background:rgba(45,212,160,0.06);
+border:1px solid rgba(45,212,160,0.15);
+border-radius:28px;
+padding:54px 60px;
+display:flex; gap:60px; align-items:center;
+}
+.reflection-icon { font-size:64px; flex-shrink:0; }
+.reflection-text h3 {
+font-family:'Syne',sans-serif;
+font-size:30px; font-weight:800; margin-bottom:18px;
+}
+.reflection-text p {
+font-size:16px; color:rgba(255,255,255,0.68); line-height:1.85;
+}
+.back-row {
+padding:40px 80px 60px;
+display:flex; align-items:center; gap:14px;
+max-width:1300px; margin:0 auto;
+}
+.back-btn {
+display:inline-flex; align-items:center; gap:8px;
+background:var(--card-bg); border:1px solid var(--card-br);
+color:var(--sky2); text-decoration:none;
+font-size:14px; font-weight:500; padding:12px 26px;
+border-radius:50px; transition:.25s; letter-spacing:.3px;
+}
+.back-btn:hover { background:rgba(255,255,255,0.1); transform:translateX(-3px); }
+.page-divider {
+height:1px;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);
+margin:0 80px;
+}
+@media(max-width:1100px){ .pillars-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:900px){
+nav { padding:0 24px; }
+nav ul { gap:2px; }
+.hero-inner { padding:0 32px 60px; }
+.sec { padding:70px 28px; }
+.note-block { grid-template-columns:1fr; }
+.pillars-grid { grid-template-columns:1fr 1fr; }
+.note-wide { flex-direction:column; }
+.note-wide .note-img-side { width:100%; height:220px; border-radius:28px 28px 0 0; border-right:none; border-bottom:1px solid var(--card-br); }
+.note-wide.rev .note-img-side { order:0; border-left:none; border-bottom:1px solid var(--card-br); border-radius:28px 28px 0 0; }
+.takeaways-card { flex-direction:column; }
+.takeaways-img { width:100%; height:220px; }
+.reflection-band { flex-direction:column; padding:40px 32px; gap:28px; }
+.hero-lec-num { display:none; }
+.back-row { padding:30px 28px 50px; }
+.page-divider { margin:0 28px; }
+}
+@media(max-width:600px){
+.pillars-grid { grid-template-columns:1fr; }
+.hero-title { font-size:44px; }
+.sec-head h2 { font-size:34px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PORTFOLIO</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html">About Me</a></li>
+    <li><a href="index.html">Module</a></li>
+    <li><a href="index.html">Lectures</a></li>
+    <li><a href="index.html">Skills</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-lec-num">01</div>
+  <div class="hero-inner">
+    <div class="hero-chip"><span></span>Visiting Lecturer · Personal Skills</div>
+    <h1 class="hero-title">Emotional<br><em>Intelligence</em></h1>
+    <p class="hero-sub">Understanding emotions, relationships,<br>leadership, and personal growth</p>
+    <div class="meta-row">
+      <div class="meta-chip"><span>Lecture</span><strong>05</strong></div>
+      <div class="meta-chip"><span>Type</span><strong>Visting Lecture</strong></div>
+      <div class="meta-chip"><span>Module</span><strong>Personal Skills</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES SECTION -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="eyebrow">Lecture Notes</span>
+    <h2>My Notes</h2>
+    <p>A detailed and structured record prepared from the lecture content, slides, and personal reflections.</p>
+  </div>
+
+  <!-- Note 01: wide -->
+  <div style="margin-bottom:28px;">
+    <div class="note-card note-wide">
+      <div class="note-img-side">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Introduction to Emotional Intelligence">
+      </div>
+      <div class="note-card-body">
+        <span class="note-num">Note 01</span>
+        <h3>Introduction to Emotional Intelligence</h3>
+        <p>Emotional Intelligence (EI) is the ability to understand and control our own emotions and understand the emotions of others. It helps us communicate better, build relationships, and make good decisions in everyday life.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes 02 & 03 -->
+  <div class="note-block">
+    <div class="note-card">
+      <div class="note-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80" alt="What is Emotion">
+      </div>
+      <div class="note-card-body">
+        <span class="note-num">Note 02</span>
+        <h3>What is Emotion?</h3>
+        <p>An emotion is a feeling such as happiness, sadness, anger, or fear. Emotions affect the way we think, behave, and react to different situations.</p>
+      </div>
+      <div class="note-caption">Figure 2: Understanding emotions</div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80" alt="How Emotions Are Shown">
+      </div>
+      <div class="note-card-body">
+        <span class="note-num">Note 03</span>
+        <h3>How Emotions Are Shown</h3>
+        <p>People show emotions through facial expressions, voice tone, body language, and actions. Sometimes emotions can be understood even without speaking.</p>
+      </div>
+      <div class="note-caption">Figure 3: Ways emotions are expressed</div>
+    </div>
+  </div>
+
+  <!-- Note 04: wide reversed -->
+  <div style="margin-bottom:28px;">
+    <div class="note-card note-wide rev">
+      <div class="note-img-side">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800&q=80" alt="Main Idea of EI">
+      </div>
+      <div class="note-card-body">
+        <span class="note-num">Note 04</span>
+        <h3>Main Idea of Emotional Intelligence</h3>
+        <p>Emotional intelligence means knowing how we feel, understanding why we feel that way, and managing our emotions in a positive manner. It also helps us understand the feelings of other people.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes 05 & 06 -->
+  <div class="note-block">
+    <div class="note-card">
+      <div class="note-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80" alt="IQ and EQ">
+      </div>
+      <div class="note-card-body">
+        <span class="note-num">Note 05</span>
+        <h3>IQ and EQ</h3>
+        <p>IQ measures a person's thinking and problem-solving ability. EQ measures how well a person understands and manages emotions. Both are important for success in life and work.</p>
+      </div>
+      <div class="note-caption">Figure 5: IQ vs EQ comparison</div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Why EI Matters">
+      </div>
+      <div class="note-card-body">
+        <span class="note-num">Note 06</span>
+        <h3>Why Emotional Intelligence Matters</h3>
+        <p>Emotional intelligence helps people work well with others, handle stress, solve problems, and make better decisions. It is useful in both personal and professional life.</p>
+      </div>
+      <div class="note-caption">Figure 6: Importance of emotional intelligence</div>
+    </div>
+  </div>
+</div>
+
+<div class="page-divider"></div>
+
+<!-- PILLARS GRID with images -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="eyebrow">The Five Pillars</span>
+    <h2>Core Components of EI</h2>
+    <p>The five pillars of emotional intelligence that Goleman identified as essential for personal and professional success.</p>
+  </div>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-img-wrap">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80" alt="Self-Awareness — person meditating">
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-icon">🪞</div>
+        <h4>Self-Awareness</h4>
+        <p>Understanding your own emotions and knowing how they affect your actions.</p>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-img-wrap">
+        <img src="https://images.unsplash.com/photo-1593697821252-0c213ef41b5b?w=600&q=80" alt="Self-Regulation — calm focus">
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-icon">⚖️</div>
+        <h4>Self-Regulation</h4>
+        <p>Controlling emotions and responding calmly in different situations.</p>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-img-wrap">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Motivation — team working toward goals">
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-icon">🎯</div>
+        <h4>Motivation</h4>
+        <p>Working hard toward goals and staying positive even when facing challenges.</p>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-img-wrap">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Empathy — people connecting">
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-icon">🤝</div>
+        <h4>Empathy</h4>
+        <p>Understanding the feelings and viewpoints of other people.</p>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-img-wrap">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&q=80" alt="Social Skills — group collaboration">
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-icon">💬</div>
+        <h4>Social Skills</h4>
+        <p>Communicating and working well with others to build good relationships.</p>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-img-wrap">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80" alt="Leadership — team in action">
+      </div>
+      <div class="pillar-body">
+        <div class="pillar-icon">🌟</div>
+        <h4>Leadership</h4>
+        <p>Using emotional intelligence to guide, support, and inspire others.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-divider"></div>
+
+<!-- KEY TAKEAWAYS with image -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="eyebrow">Key Takeaways</span>
+    <h2>What Matters Most</h2>
+  </div>
+  <div class="takeaways-card">
+    <div class="takeaways-img">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Key Takeaways">
+    </div>
+    <div class="takeaways-body">
+      <h3>Core Lessons from This Lecture</h3>
+      <ul>
+        <li><div class="li-dot"></div>Emotional intelligence can be learned and developed — it is not fixed at birth.</li>
+        <li><div class="li-dot"></div>EQ is often more important than IQ in predicting life and career success.</li>
+        <li><div class="li-dot"></div>Self-awareness is the foundation of all emotional intelligence.</li>
+        <li><div class="li-dot"></div>Empathy allows us to build trust and meaningful connections with others.</li>
+        <li><div class="li-dot"></div>Emotionally intelligent leaders create healthier, more productive teams.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="page-divider"></div>
+
+<!-- REFLECTION -->
+<div class="sec">
+  <div class="sec-head">
+    <span class="eyebrow">Personal Reflection</span>
+    <h2>What I Learned</h2>
+  </div>
+  <div class="reflection-band">
+    <div class="reflection-icon">💡</div>
+    <div class="reflection-text">
+      <h3>My Reflection on Emotional Intelligence</h3>
+      <p>This lecture helped me understand the importance of emotions in daily life. I learned that emotional intelligence is not only about understanding my own feelings but also understanding others. The five pillars of emotional intelligence showed me how I can improve my communication, teamwork, and leadership skills. I will try to be more self-aware and think carefully before reacting in difficult situations.</p>
+    </div>
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="index.html" class="back-btn">← Back to Lectures</a>
+</div>
+
+<script>
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+function resize() {
+  canvas.width  = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+const NUM = 60;
+const pts = [];
+for (let i = 0; i < NUM; i++) {
+  pts.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 14 + 3,
+    vx: (Math.random() - .5) * .6,
+    vy: (Math.random() - .5) * .6,
+    hue: Math.random() < .5 ? 'sky' : 'teal'
+  });
+}
+function drawCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#040f1f';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const g1 = ctx.createRadialGradient(canvas.width*.2, canvas.height*.85, 0, canvas.width*.2, canvas.height*.85, canvas.width*.5);
+  g1.addColorStop(0, 'rgba(17,84,204,0.22)');
+  g1.addColorStop(1, 'rgba(17,84,204,0)');
+  ctx.fillStyle = g1; ctx.fillRect(0,0,canvas.width,canvas.height);
+  const g2 = ctx.createRadialGradient(canvas.width*.8, canvas.height*.4, 0, canvas.width*.8, canvas.height*.4, canvas.width*.4);
+  g2.addColorStop(0, 'rgba(45,212,160,0.12)');
+  g2.addColorStop(1, 'rgba(45,212,160,0)');
+  ctx.fillStyle = g2; ctx.fillRect(0,0,canvas.width,canvas.height);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < -30) p.x = canvas.width + 30;
+    if (p.x > canvas.width + 30) p.x = -30;
+    if (p.y < -30) p.y = canvas.height + 30;
+    if (p.y > canvas.height + 30) p.y = -30;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.hue === 'sky' ? 'rgba(77,166,255,0.07)' : 'rgba(45,212,160,0.07)';
+    ctx.fill();
+  });
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x;
+      const dy = pts[i].y - pts[j].y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 120) {
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        const a = (1 - d/120) * 0.06;
+        ctx.strokeStyle = `rgba(77,166,255,${a})`;
+        ctx.lineWidth = .7;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawCanvas);
+}
+drawCanvas();
+</script>
+</body>
+</html>

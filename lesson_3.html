@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Management – Ishara Raviharee Weerasinghe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#040f1f; --blue:#1154cc; --sky:#4da6ff; --sky2:#8dcfff;
+      --teal:#2dd4a0; --amber:#f5a623; --white:#ffffff;
+      --muted:rgba(255,255,255,0.52);
+      --cb:rgba(255,255,255,0.055); --cbr:rgba(255,255,255,0.085);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;width:100%;z-index:1000;height:66px;
+      display:flex;align-items:center;justify-content:space-between;padding:0 56px;
+      background:rgba(4,15,31,0.82);backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,0.07);}
+    .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:3px;color:var(--sky2);}
+    nav ul{list-style:none;display:flex;gap:6px;}
+    nav a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:13.5px;font-weight:500;
+      padding:7px 15px;border-radius:50px;transition:.25s;}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.09);}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;}
+    #heroCanvas{position:absolute;inset:0;width:100%;height:100%;}
+    .hero-ghost{position:absolute;right:60px;bottom:70px;z-index:2;
+      font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(100px,18vw,210px);
+      line-height:1;letter-spacing:-10px;color:rgba(255,255,255,0.04);user-select:none;pointer-events:none;}
+    .hero-inner{position:relative;z-index:3;padding:0 80px 70px;}
+    .chip{display:inline-flex;align-items:center;gap:8px;
+      background:rgba(77,166,255,0.1);border:1px solid rgba(77,166,255,0.28);
+      color:var(--sky2);font-size:11px;font-weight:500;letter-spacing:2.5px;
+      padding:5px 16px;border-radius:50px;text-transform:uppercase;margin-bottom:22px;}
+    .chip-dot{width:6px;height:6px;background:var(--sky);border-radius:50%;animation:blink 1.8s infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+    .hero-title{font-family:'Syne',sans-serif;font-size:clamp(44px,7vw,88px);
+      font-weight:800;line-height:.92;letter-spacing:-2px;margin-bottom:18px;}
+    .hero-title em{font-style:normal;color:var(--sky);}
+    .hero-sub{font-size:17px;color:var(--muted);font-weight:300;font-style:italic;
+      max-width:520px;line-height:1.7;margin-bottom:34px;}
+    .meta-row{display:flex;gap:12px;flex-wrap:wrap;}
+    .meta-chip{display:flex;flex-direction:column;gap:2px;
+      background:rgba(255,255,255,0.065);border:1px solid rgba(255,255,255,0.1);
+      border-radius:14px;padding:10px 18px;}
+    .meta-chip span{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;}
+    .meta-chip strong{font-size:14px;font-weight:500;}
+    .wrap{max-width:1220px;margin:0 auto;width:100%;padding:80px 80px;}
+    .divider{height:1px;margin:0 80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);}
+    .sec-label{font-size:11px;font-weight:500;letter-spacing:3px;color:var(--sky);text-transform:uppercase;display:block;margin-bottom:10px;}
+    .sec-title{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;line-height:1.05;margin-bottom:10px;}
+    .sec-sub{color:var(--muted);font-size:15px;line-height:1.75;max-width:600px;margin-bottom:44px;}
+
+    /* MY PORTFOLIO SHOWCASE */
+    .showcase-card{background:linear-gradient(135deg,rgba(17,84,204,0.18),rgba(45,212,160,0.08));
+      border:1px solid rgba(77,166,255,0.22);border-radius:24px;padding:36px 40px;margin-bottom:28px;}
+    .showcase-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px;}
+    .showcase-top h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+    .showcase-top p{font-size:14px;color:var(--muted);margin-top:4px;}
+    .view-btn{display:inline-flex;align-items:center;gap:8px;background:var(--sky);color:#040f1f;
+      font-size:13px;font-weight:700;padding:10px 22px;border-radius:50px;text-decoration:none;transition:.25s;white-space:nowrap;}
+    .view-btn:hover{background:var(--sky2);transform:translateY(-2px);}
+    .port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    .port-img{border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);aspect-ratio:4/3;position:relative;}
+    .port-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+    .port-img:hover img{transform:scale(1.06);}
+    .port-img-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,0.2);}
+    .port-img-ph span{font-size:28px;}
+    .port-img-ph p{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;}
+    .port-label{position:absolute;bottom:0;left:0;right:0;
+      background:linear-gradient(transparent,rgba(4,15,31,0.8));padding:18px 14px 12px;font-size:12px;color:rgba(255,255,255,0.7);font-weight:500;}
+
+    /* KEY POINTS */
+    .key-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+    .key-card{background:var(--cb);border:1px solid var(--cbr);border-radius:16px;
+      padding:20px 22px;display:flex;gap:14px;align-items:flex-start;transition:border-color .25s,transform .25s;}
+    .key-card:hover{border-color:rgba(77,166,255,0.28);transform:translateY(-3px);}
+    .key-dot{width:8px;height:8px;border-radius:50%;background:var(--sky);flex-shrink:0;margin-top:6px;}
+    .key-card p{font-size:14px;color:rgba(255,255,255,0.72);line-height:1.6;}
+    .key-card strong{color:#fff;font-weight:600;}
+
+    /* TYPES */
+    .types-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+    .type-pill{background:var(--cb);border:1px solid var(--cbr);border-radius:16px;padding:20px 20px;transition:border-color .25s,transform .25s;}
+    .type-pill:hover{transform:translateY(-3px);}
+    .type-pill.t1{border-top:2px solid var(--sky);}
+    .type-pill.t2{border-top:2px solid var(--teal);}
+    .type-pill.t3{border-top:2px solid var(--amber);}
+    .type-pill.t4{border-top:2px solid #c97eff;}
+    .type-pill h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:6px;}
+    .type-pill p{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.55;}
+
+    /* USES */
+    .uses-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px;}
+    .use-row{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;
+      padding:16px 18px;display:flex;align-items:center;gap:12px;transition:border-color .25s,transform .25s;}
+    .use-row:hover{border-color:rgba(77,166,255,0.22);transform:translateX(4px);}
+    .use-em{font-size:18px;flex-shrink:0;}
+    .use-row span{font-size:14px;color:rgba(255,255,255,0.7);font-weight:500;}
+
+    /* STEPS */
+    .steps-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
+    .step{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;
+      padding:16px 20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .25s;}
+    .step:hover{border-color:rgba(77,166,255,0.22);}
+    .sn{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--sky);flex-shrink:0;width:22px;padding-top:2px;}
+    .step p{font-size:13.5px;color:rgba(255,255,255,0.65);line-height:1.55;}
+    .step strong{color:rgba(255,255,255,0.9);font-weight:600;}
+
+    /* PLATFORMS */
+    .plat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+    .plat{background:var(--cb);border:1px solid var(--cbr);border-radius:14px;padding:16px 20px;transition:border-color .25s,transform .25s;}
+    .plat:hover{border-color:rgba(45,212,160,0.28);transform:translateY(-2px);}
+    .plat h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--teal);margin-bottom:4px;}
+    .plat p{font-size:12.5px;color:rgba(255,255,255,0.52);line-height:1.5;}
+
+    /* REFLECTION */
+    .reflection{background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.15);
+      border-radius:22px;padding:40px 48px;display:flex;gap:36px;align-items:flex-start;}
+    .refl-icon{font-size:48px;flex-shrink:0;padding-top:4px;}
+    .reflection h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:14px;}
+    .refl-lines{display:flex;flex-direction:column;gap:10px;}
+    .refl-line{display:flex;gap:10px;align-items:flex-start;}
+    .refl-line::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:8px;}
+    .refl-line p{font-size:14.5px;color:rgba(255,255,255,0.68);line-height:1.7;}
+
+    .back-row{padding:28px 80px 56px;max-width:1220px;margin:0 auto;}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--cb);border:1px solid var(--cbr);
+      color:var(--sky2);text-decoration:none;font-size:14px;font-weight:500;padding:11px 24px;border-radius:50px;transition:.25s;}
+    .back-btn:hover{background:rgba(255,255,255,0.1);transform:translateX(-3px);}
+
+    @media(max-width:900px){
+      nav{padding:0 22px;} nav ul{gap:2px;}
+      .hero-inner{padding:0 28px 60px;} .wrap{padding:60px 28px;} .divider{margin:0 28px;}
+      .port-grid{grid-template-columns:1fr 1fr;}
+      .key-grid,.steps-cols{grid-template-columns:1fr;}
+      .types-row{grid-template-columns:1fr 1fr;}
+      .uses-wrap,.plat-grid{grid-template-columns:1fr 1fr;}
+      .reflection{flex-direction:column;padding:28px 24px;gap:16px;}
+      .hero-ghost{display:none;} .back-row{padding:20px 28px 48px;}
+      .showcase-card{padding:24px 22px;}
+    }
+    @media(max-width:600px){
+      .hero-title{font-size:42px;} .sec-title{font-size:28px;}
+      .types-row,.uses-wrap,.plat-grid,.port-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PORTFOLIO</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html">About Me</a></li>
+    <li><a href="index.html">Module</a></li>
+    <li><a href="index.html">Lectures</a></li>
+    <li><a href="index.html">Skills</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-ghost">PM</div>
+  <div class="hero-inner">
+    <div class="chip"><div class="chip-dot"></div>Personal Skills · Lecture</div>
+    <h1 class="hero-title">Portfolio<br><em>Management</em></h1>
+    <p class="hero-sub">What I learned about portfolios — and how I applied it by building my own</p>
+    <div class="meta-row">
+      <div class="meta-chip"><span>Lecture</span><strong>02</strong></div>
+      <div class="meta-chip"><span>Type</span><strong>Lecturer in Charge</strong></div>
+      <div class="meta-chip"><span>Module</span><strong>Personal Skills</strong></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+   
+
+<div class="divider"></div>
+
+<!-- WHAT I LEARNED -->
+<div class="wrap">
+  <span class="sec-label">From the Lecture</span>
+  <h2 class="sec-title">What I Learned</h2>
+  <p class="sec-sub">The key ideas that actually stuck with me.</p>
+
+  <div class="key-grid">
+    <div class="key-card"><div class="key-dot"></div><p><strong>A portfolio is more than a CV.</strong> It shows real evidence actual work and results, not just a list of claims.</p></div>
+    <div class="key-card"><div class="key-dot"></div><p><strong>It's never finished.</strong> You keep updating it as you grow it's a living document, not a one-time thing.</p></div>
+    <div class="key-card"><div class="key-dot"></div><p><strong>Personal branding matters.</strong> How you present yourself is part of the impression you make on employers or institutions.</p></div>
+    <div class="key-card"><div class="key-dot"></div><p><strong>Context is everything.</strong> Just putting work in isn't enough you need to explain why it's there and what you learned from it.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- USES -->
+<div class="wrap">
+  <span class="sec-label">Uses</span>
+  <h2 class="sec-title">What Portfolios Are Used For</h2>
+  <p class="sec-sub">A portfolio can be used in many situations. It helps individuals showcase their skills, achievements, experiences, and professional development.</p>
+
+  <div class="uses-wrap">
+    <div class="use-row"><span class="use-em">💼</span><span>Job Applications</span></div>
+    <div class="use-row"><span class="use-em">📈</span><span>Career Advancement</span></div>
+    <div class="use-row"><span class="use-em">🎨</span><span>Creative Industries</span></div>
+    <div class="use-row"><span class="use-em">🎓</span><span>Educational Assessment</span></div>
+    <div class="use-row"><span class="use-em">🏫</span><span>University Applications</span></div>
+    <div class="use-row"><span class="use-em">🧑‍💻</span><span>Freelancing & Consulting</span></div>
+    <div class="use-row"><span class="use-em">📋</span><span>Performance Reviews</span></div>
+    <div class="use-row"><span class="use-em">🔄</span><span>Career Transitions</span></div>
+    <div class="use-row"><span class="use-em">🤝</span><span>Networking Events</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TYPES -->
+<div class="wrap">
+  <span class="sec-label">Types</span>
+  <h2 class="sec-title">4 Types of Portfolio</h2>
+  <p class="sec-sub">Different situations call for different types.</p>
+
+  <div class="types-row">
+    <div class="type-pill t1">
+      <h4>Personal</h4>
+      <p>Shows creativity, interests, and personal achievements through work such as art, photography, writing, and design.</p>
+    </div>
+    <div class="type-pill t2">
+      <h4>Career / Dossier</h4>
+      <p>Shows creativity, interests, and personal achievements through work such as art, photography, writing, and design.</p>
+    </div>
+    <div class="type-pill t3">
+      <h4>Employment</h4>
+      <p>Demonstrates workplace achievements, skills, certificates, and professional performance.</p>
+    </div>
+    <div class="type-pill t4">
+      <h4>Assessment</h4>
+      <p>Includes assignments, projects, reflections, and academic work used to evaluate learning progress./p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STEPS -->
+<div class="wrap">
+  <span class="sec-label">How To</span>
+  <h2 class="sec-title">Steps to Build One</h2>
+  <p class="sec-sub">The lecture walked us through a clear process.</p>
+
+  <div class="steps-cols">
+    <div class="step"><span class="sn">01</span><p><strong>Define your purpose</strong> — Know why you're building it before you start.</p></div>
+    <div class="step"><span class="sn">02</span><p><strong>Know your audience</strong> — What do they want to see?</p></div>
+    <div class="step"><span class="sn">03</span><p><strong>Choose a format</strong> — Physical binder or digital platform.</p></div>
+    <div class="step"><span class="sn">04</span><p><strong>Collect your materials</strong> — Certificates, projects, CVs, work samples.</p></div>
+    <div class="step"><span class="sn">05</span><p><strong>Organise it clearly</strong> — Sections, headings, and a table of contents.</p></div>
+    <div class="step"><span class="sn">06</span><p><strong>Add context to each item</strong> — Explain what it is and what you got from it.</p></div>
+    <div class="step"><span class="sn">07</span><p><strong>Keep it professional</strong> — Consistent fonts, colours, no errors.</p></div>
+    <div class="step"><span class="sn">08</span><p><strong>Include self-reflection</strong> — What did you learn? What would you do differently?</p></div>
+    <div class="step"><span class="sn">09</span><p><strong>Ask for feedback</strong> — Get a second opinion before sharing it.</p></div>
+    <div class="step"><span class="sn">10</span><p><strong>Update it regularly</strong> — Add new work as you grow.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PLATFORMS -->
+<div class="wrap">
+  <span class="sec-label">Online Platforms</span>
+  <h2 class="sec-title">Where You Can Build One</h2>
+  <p class="sec-sub">Different platforms are suitable for different purposes. The choice depends on your profession, goals, and target audience.</p>
+
+  <div class="plat-grid">
+    <div class="plat"><h4>LinkedIn</h4><p>Best for professional profiles and career portfolios.</p></div>
+    <div class="plat"><h4>Behance</h4><p>Made for creatives — design, photography, illustration.</p></div>
+    <div class="plat"><h4>Google Sites</h4><p>Free and easy — great if you're just starting out.</p></div>
+    <div class="plat"><h4>WordPress</h4><p>Flexible and powerful — good for customised sites.</p></div>
+    <div class="plat"><h4>Wix</h4><p>Drag-and-drop builder with professional templates.</p></div>
+    <div class="plat"><h4>Squarespace</h4><p>Polished and stylish — minimal design effort needed.</p></div>
+    <div class="plat"><h4>Adobe Portfolio</h4><p>Great if you already use Adobe Creative Cloud tools.</p></div>
+    <div class="plat"><h4>GitHub Pages</h4><p>Ideal for developers showcasing coding projects.</p></div>
+    <div class="plat"><h4>Journo Portfolio</h4><p>Built for writers to showcase articles and blog posts.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REFLECTION -->
+<div class="wrap">
+  <span class="sec-label">My Reflection</span>
+  <h2 class="sec-title">What I Think</h2>
+  <div class="reflection">
+    <div class="refl-icon">💡</div>
+    <div>
+      <h3>In My Own Words</h3>
+      <div class="refl-lines">
+        <div class="refl-line"><p>Before this lecture, I thought a portfolio was simply a collection of work. However, I learned that a portfolio is a professional tool used to present skills, achievements, experiences, and personal growth.</p></div>
+        <div class="refl-line"><p>The most important lesson I learned is that evidence alone is not enough. Every project should include context and reflection so that others can understand its value and significance.</p></div>
+        <div class="refl-line"><p>Creating my own digital portfolio helped me apply the concepts learned in the lecture. It allowed me to organize my work, showcase my abilities, and develop my personal brand.</p></div>
+        <div class="refl-line"><p>In the future, I plan to continue updating my portfolio regularly with new projects, skills, and achievements to reflect my continuous development.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="index.html" class="back-btn">← Back to Lectures</a>
+</div>
+
+<script>
+  function showPH(id, label) {
+    const el = document.getElementById(id);
+    el.innerHTML = '<div class="port-img-ph"><span>🖼️</span><p>Add screenshot</p></div><div class="port-label">' + label + '</div>';
+  }
+  const cv=document.getElementById('heroCanvas'),cx=cv.getContext('2d');
+  function rsz(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;}
+  rsz();window.addEventListener('resize',rsz);
+  const pts=Array.from({length:55},()=>({
+    x:Math.random()*cv.width,y:Math.random()*cv.height,
+    r:Math.random()*14+3,vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55
+  }));
+  function drawC(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.fillStyle='#040f1f';cx.fillRect(0,0,cv.width,cv.height);
+    const g=cx.createRadialGradient(cv.width*.76,cv.height*.48,0,cv.width*.76,cv.height*.48,cv.width*.5);
+    g.addColorStop(0,'rgba(17,84,204,0.22)');g.addColorStop(1,'rgba(17,84,204,0)');
+    cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-30)p.x=cv.width+30;if(p.x>cv.width+30)p.x=-30;
+      if(p.y<-30)p.y=cv.height+30;if(p.y>cv.height+30)p.y=-30;
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      cx.fillStyle='rgba(77,166,255,0.065)';cx.fill();
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);
+        cx.strokeStyle='rgba(77,166,255,'+(1-d/120)*.055+')';cx.lineWidth=.7;cx.stroke();}
+    }
+    requestAnimationFrame(drawC);
+  }
+  drawC();
+</script>
+</body>
+</html>

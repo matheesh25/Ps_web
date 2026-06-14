@@ -1,0 +1,465 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+  }
+  
+  body{
+    background:linear-gradient(180deg,#04142d,#08204a,#0a2f6e);
+    color:white;
+    overflow-x:hidden;
+  }
+  
+  /* NAV */
+  nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:18px 50px;
+    background:rgba(4,20,45,0.78);
+    backdrop-filter:blur(14px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  
+  .logo{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#ffffff;
+  }
+  
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:22px;
+  }
+  
+  nav a{
+    cursor:pointer;
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+  }
+  
+  nav a:hover{
+    color:#8fd3ff;
+  }
+  
+  /* SECTION SYSTEM */
+  .section{
+    min-height:100vh;
+    padding:120px 70px 60px;
+    display:none;
+  }
+  
+  .section.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  
+  /* HOME */
+  .home-section{
+    position:relative;
+    overflow:hidden;
+    justify-content:center;
+    align-items:flex-start;
+  }
+  
+  #heroCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+  }
+  
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:760px;
+    background:rgba(7, 28, 61, 0.34);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.12);
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  }
+  
+  .hero-small{
+    color:#8fd3ff;
+    font-size:14px;
+    letter-spacing:4px;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  
+  .hero-title{
+    font-family:'Baloo 2', cursive;
+    font-size:110px;
+    line-height:0.95;
+    color:#ffffff;
+    text-shadow:4px 4px 0 rgba(0,0,0,0.22);
+    margin-bottom:10px;
+  }
+  
+  .hero-subtitle{
+    font-size:28px;
+    color:#9ddcff;
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  
+  .hero-text{
+    font-size:18px;
+    line-height:1.9;
+    color:#e8f5ff;
+    max-width:650px;
+  }
+  
+  .hero-buttons{
+    display:flex;
+    gap:16px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  
+  .hero-buttons button{
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#86dbff,#1e90ff);
+    color:#05224b;
+    transition:0.3s;
+    box-shadow:0 8px 18px rgba(0,0,0,0.25);
+  }
+  
+  .hero-buttons button:hover{
+    transform:translateY(-3px) scale(1.02);
+  }
+  
+  .outline-btn{
+    background:transparent !important;
+    color:#ffffff !important;
+    border:2px solid #8fd3ff !important;
+  }
+  
+  .hero-badge{
+    position:absolute;
+    z-index:2;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.14);
+    backdrop-filter:blur(10px);
+    color:#fff;
+    border-radius:20px;
+    padding:12px 20px;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(0,0,0,0.22);
+  }
+  
+  .badge-one{
+    top:140px;
+    right:90px;
+  }
+  
+  .badge-two{
+    bottom:90px;
+    right:120px;
+  }
+  
+  /* General */
+  .flex{
+    display:flex;
+    gap:50px;
+    align-items:center;
+  }
+  
+  .reverse{
+    flex-direction:row-reverse;
+  }
+  
+  .center{
+    text-align:center;
+  }
+  
+  .section-title{
+    font-size:48px;
+    margin-bottom:12px;
+  }
+  
+  .section-subtext{
+    text-align:center;
+    color:#c9e8ff;
+    font-size:16px;
+    max-width:700px;
+    margin:0 auto 35px;
+    line-height:1.8;
+  }
+  
+  .mini-label{
+    text-align:center;
+    color:#8fd3ff;
+    letter-spacing:3px;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  
+  .glass-card{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.10);
+    backdrop-filter:blur(14px);
+    border-radius:32px;
+    box-shadow:0 18px 50px rgba(0,0,0,0.28);
+    padding:35px;
+  }
+  
+  /* About / Module */
+  .about-flex,
+  .module-flex{
+    gap:60px;
+    flex-wrap:wrap;
+  }
+  
+  .about-image-box,
+  .module-image-box{
+    position:relative;
+  }
+  
+  .circle-img{
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #8fd3ff;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  }
+  
+  .floating-tag{
+    position:absolute;
+    bottom:10px;
+    right:-10px;
+    background:linear-gradient(135deg,#9ee7ff,#4db8ff);
+    color:#05224b;
+    padding:10px 18px;
+    border-radius:40px;
+    font-weight:700;
+    box-shadow:0 8px 18px rgba(0,0,0,0.25);
+  }
+  
+  .about-text,
+  .module-text{
+    flex:1;
+    min-width:280px;
+  }
+  
+  .about-text h2,
+  .module-text h2{
+    font-size:44px;
+    margin-bottom:18px;
+    color:#ffffff;
+  }
+  
+  .about-text p,
+  .module-text p{
+    font-size:18px;
+    line-height:1.9;
+    color:#e4f3ff;
+    margin-bottom:18px;
+  }
+  
+  /* Lessons */
+  .lesson-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+    margin-top:20px;
+  }
+  
+  .lesson-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    transition:0.35s;
+  }
+  
+  .lesson-card:hover{
+    transform:translateY(-8px) scale(1.01);
+    box-shadow:0 18px 35px rgba(0,0,0,0.35);
+  }
+  
+  .lesson-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+  }
+  
+  .lesson-info{
+    padding:18px;
+  }
+  
+  .lesson-info h4{
+    font-size:20px;
+    color:#ffffff;
+    margin-bottom:8px;
+  }
+  
+  .lesson-info p{
+    font-size:15px;
+    color:#d6ecff;
+    margin-bottom:16px;
+    line-height:1.6;
+  }
+  
+  .btn-lesson{
+    display:inline-block;
+    padding:10px 20px;
+    background:linear-gradient(135deg,#8fd3ff,#2a9fff);
+    color:#06254d;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:700;
+    transition:0.3s;
+  }
+  
+  .btn-lesson:hover{
+    transform:translateY(-2px);
+  }
+  
+  /* Skills */
+  .skills-wrapper{
+    max-width:900px;
+    margin:0 auto;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:28px;
+    padding:35px;
+    box-shadow:0 18px 50px rgba(0,0,0,0.28);
+  }
+  
+  .skill{
+    margin:22px 0;
+  }
+  
+  .skill p{
+    font-size:18px;
+    color:#fff;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  
+  .bar{
+    height:22px;
+    background:rgba(255,255,255,0.10);
+    border-radius:30px;
+    overflow:hidden;
+  }
+  
+  .bar span{
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(135deg,#a9e7ff,#2a97ff);
+    border-radius:30px;
+    transition:width 2s ease-in-out;
+    box-shadow:0 0 18px rgba(115,204,255,0.35);
+  }
+  
+  /* Responsive */
+  @media (max-width: 1200px){
+    .lesson-grid{
+      grid-template-columns:repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 900px){
+    nav{
+      padding:16px 22px;
+      flex-direction:column;
+      gap:12px;
+    }
+  
+    nav ul{
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+  
+    .section{
+      padding:140px 20px 50px;
+    }
+  
+    .hero-title{
+      font-size:76px;
+    }
+  
+    .hero-subtitle{
+      font-size:22px;
+    }
+  
+    .circle-img{
+      width:260px;
+      height:260px;
+    }
+  
+    .lesson-grid{
+      grid-template-columns:repeat(2, 1fr);
+    }
+  
+    .badge-one,
+    .badge-two{
+      display:none;
+    }
+  }
+  
+  @media (max-width: 600px){
+    .hero-content{
+      padding:24px;
+    }
+  
+    .hero-title{
+      font-size:54px;
+    }
+  
+    .hero-subtitle{
+      font-size:18px;
+    }
+  
+    .hero-text,
+    .about-text p,
+    .module-text p{
+      font-size:16px;
+    }
+  
+    .section-title{
+      font-size:34px;
+    }
+  
+    .about-text h2,
+    .module-text h2{
+      font-size:32px;
+    }
+  
+    .lesson-grid{
+      grid-template-columns:1fr;
+    }
+  
+    .hero-buttons{
+      flex-direction:column;
+    }
+  
+    .hero-buttons button{
+      width:100%;
+    }
+  }
